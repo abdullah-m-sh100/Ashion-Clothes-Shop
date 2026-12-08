@@ -1,9 +1,9 @@
 import React from "react";
 import Navbar from "../../components/Navbar/Navbar";
+import AnimatedBackground from "../../components/AnimatedBackground/AnimatedBackground";
 
 import { Helmet } from "react-helmet-async";
 
-import PageTracks from "../../components/Page_Tracks/Page_Tracks";
 import LoginForm from "../../components/Login_form/Login_form";
 
 const Login = () => {
@@ -12,8 +12,8 @@ const Login = () => {
       <Helmet>
         <title>Ashion - Login</title>
       </Helmet>
+      <AnimatedBackground />
       <Navbar />
-      <PageTracks namePage="Login" />
       <LoginForm />
     </div>
   );

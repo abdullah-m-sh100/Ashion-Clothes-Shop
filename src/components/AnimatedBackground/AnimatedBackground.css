@@ -1,0 +1,88 @@
+.AnimatedBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Soft colour clouds (gradients, not filters, so they stay cheap to animate) */
+.AnimatedBackground .blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+}
+.AnimatedBackground .blob-1 {
+  top: -20vmax;
+  left: -18vmax;
+  background: radial-gradient(circle, rgb(255 150 120 / 0.28), transparent 65%);
+}
+.AnimatedBackground .blob-2 {
+  top: 20vh;
+  right: -25vmax;
+  background: radial-gradient(circle, rgb(190 160 255 / 0.24), transparent 65%);
+}
+.AnimatedBackground .blob-3 {
+  bottom: -30vmax;
+  left: 20vw;
+  background: radial-gradient(circle, rgb(120 215 190 / 0.24), transparent 65%);
+}
+.AnimatedBackground .shape {
+  position: absolute;
+  display: flex;
+  color: rgb(192 0 0 / 0.14);
+  font-size: 28px;
+}
+.AnimatedBackground .shape:nth-of-type(4) { left: 4%; top: 22%; }
+.AnimatedBackground .shape:nth-of-type(5) { left: 94%; top: 18%; font-size: 36px; }
+.AnimatedBackground .shape:nth-of-type(6) { left: 8%; top: 68%; font-size: 22px; }
+.AnimatedBackground .shape:nth-of-type(7) { left: 90%; top: 62%; }
+.AnimatedBackground .shape:nth-of-type(8) { left: 48%; top: 8%; font-size: 18px; }
+.AnimatedBackground .shape:nth-of-type(9) { left: 28%; top: 85%; font-size: 34px; }
+.AnimatedBackground .shape:nth-of-type(10) { left: 70%; top: 88%; font-size: 24px; }
+.AnimatedBackground .shape:nth-of-type(11) { left: 74%; top: 38%; font-size: 18px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .AnimatedBackground .blob {
+    animation: blob-drift 18s ease-in-out infinite alternate;
+  }
+  .AnimatedBackground .blob-2 {
+    animation-duration: 23s;
+    animation-delay: -8s;
+  }
+  .AnimatedBackground .blob-3 {
+    animation-duration: 28s;
+    animation-delay: -14s;
+  }
+  .AnimatedBackground .shape {
+    animation: shape-float 11s ease-in-out infinite alternate;
+  }
+  .AnimatedBackground .shape:nth-of-type(odd) {
+    animation-duration: 15s;
+    animation-delay: -6s;
+  }
+  .AnimatedBackground .shape:nth-of-type(3n) {
+    animation-duration: 19s;
+    animation-delay: -3s;
+  }
+}
+@keyframes blob-drift {
+  to {
+    transform: translate(12vw, 10vh) scale(1.18);
+  }
+}
+@keyframes shape-float {
+  from {
+    transform: translate(0, 0) rotate(-14deg);
+  }
+  to {
+    transform: translate(24px, -60px) rotate(18deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

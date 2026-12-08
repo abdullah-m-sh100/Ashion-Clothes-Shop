@@ -1,226 +1,177 @@
 import "./Navbar.css";
 // @ts-ignore
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo-ashion-chic.png";
 
-import { LiaSearchSolid } from "react-icons/lia";
-import { IoHeartOutline } from "react-icons/io5";
-import { IoIosArrowDown } from "react-icons/io";
-import { LiaShoppingBagSolid } from "react-icons/lia";
+import { LiaSearchSolid, LiaShoppingBagSolid } from "react-icons/lia";
+import { IoCloseSharp, IoHeartOutline } from "react-icons/io5";
 import { FaBars } from "react-icons/fa";
-import { IoCloseSharp } from "react-icons/io5";
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-
 import { TbUserCircle } from "react-icons/tb";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import SearchDialog from "../SearchDialog/SearchDialog";
+
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 import { useWishlistContext } from "../../Contexts/wishlistContext/useWishlistContext";
+
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/shop", label: "Shop" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact" },
+];
+
+const IconLink = ({ to, label, count, children }) => (
+  <NavLink
+    className="icon-link"
+    to={to}
+    aria-label={count > 0 ? `${label}, ${count} items` : label}
+  >
+    {children}
+    {count > 0 && (
+      <span className="badge" aria-hidden="true">
+        {count}
+      </span>
+    )}
+  </NavLink>
+);
 
 const Navbar = () => {
   let { cartItems } = useCartContext();
   let { wishlistItems } = useWishlistContext();
 
-  let [showingNav, setShowingNav] = useState(false);
+  const drawerRef = useRef(null);
+  const searchRef = useRef(null);
+  let [menuOpen, setMenuOpen] = useState(false);
   const user = false;
-  const loading = false;
 
-  if (loading) {
-    return (
-      <div className="Navbar">
-        <div className="logo">
-          <Link className="" to="/">
-            <img src={logo} alt="" />
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  const openMenu = () => {
+    drawerRef.current.showModal();
+    setMenuOpen(true);
+  };
+  const closeMenu = () => drawerRef.current.close();
+
+  // The drawer is modal, so close it when the screen grows to the desktop layout
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 992.02px)");
+    const handleChange = () => {
+      if (desktop.matches) drawerRef.current?.close();
+    };
+    desktop.addEventListener("change", handleChange);
+    return () => desktop.removeEventListener("change", handleChange);
+  }, []);
+
+  const account = user ? (
+    <NavLink className="icon-link" to="/profile" aria-label="Profile">
+      <TbUserCircle />
+    </NavLink>
+  ) : (
+    <>
+      <NavLink className="login-link" to="/login" onClick={closeMenu}>
+        Login
+      </NavLink>
+      <NavLink className="register-link" to="/register" onClick={closeMenu}>
+        Register
+      </NavLink>
+    </>
+  );
+
   return (
-    <div className="Navbar">
-      <div className="main-navbar">
-        <div className="logo">
-          <Link className="" to="/">
-            <img src={logo} alt="" />
+    <>
+      <header className="Navbar">
+        <div className="navbar-inner">
+          <Link className="logo" to="/">
+            <img src={logo} alt="Ashion Chic" width="105" height="54" />
           </Link>
-        </div>
-        <ul className="nav-links">
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/">
-              Home
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/shop">
-              Shop
-              <IoIosArrowDown />
-            </NavLink>
-            {/* <ul>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Women’s</li>
-              </NavLink>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Men’s</li>
-              </NavLink>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Kids</li>
-              </NavLink>
-            </ul> */}
-          </li>
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/about">
-              About Us
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/contact">
-              Contact
-            </NavLink>
-          </li>
-        </ul>
-        <div className="nav-btns">
-          <div className="account">
-            {!user && (
-              <>
-                <NavLink to="/login">
-                  <button>Login</button>
-                </NavLink>
-                /
-                <NavLink to="/register">
-                  <button>Register</button>
-                </NavLink>
-              </>
-            )}
-            {user && (
-              <NavLink to="/profile">
-                <button>
-                  <TbUserCircle />
-                </button>
-              </NavLink>
-            )}
-          </div>
-          <NavLink className="mineBtnPage" to="/search">
-            <button>
-              <LiaSearchSolid />
-            </button>
-          </NavLink>
-          <NavLink className="mineBtnPage" to="/wishlist">
-            <button>
-              <span>{wishlistItems.length}</span>
-              <IoHeartOutline />
-            </button>
-          </NavLink>
-          <NavLink className="mineBtnPage" to="/cart">
-            <button>
-              <span>{cartItems.length}</span>
-              <LiaShoppingBagSolid />
-            </button>
-          </NavLink>
-        </div>
-        <div
-          className="bars-icon"
-          onClick={() => {
-            setShowingNav(true);
-          }}
-        >
-          <FaBars />
-        </div>
-      </div>
 
-      {/*--------------------
-       - sm screen nav -
-      ---------------------*/}
-      <div className={`sub-navbar ${showingNav ? "active" : ""}`}>
-        <div
-          className="close-icon"
-          onClick={() => {
-            setShowingNav(false);
-          }}
-        >
-          <IoCloseSharp />
-        </div>
-        <div className="logo">
-          <img src={logo} alt="" />
-        </div>
-        <div className="nav-btns">
-          {user && (
-            <NavLink to="/profile">
-              <button>
-                <TbUserCircle />
-              </button>
-            </NavLink>
-          )}
-          <NavLink to="/search">
-            <button>
+          <nav className="desktop-nav" aria-label="Primary">
+            <ul>
+              {NAV_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <NavLink className="nav-link" to={to}>
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="actions">
+            <button
+              type="button"
+              className="icon-link"
+              aria-label="Search"
+              aria-haspopup="dialog"
+              onClick={() => searchRef.current.showModal()}
+            >
               <LiaSearchSolid />
             </button>
-          </NavLink>
-          <NavLink className="mineBtnPage" to="/wishlist">
-            <button>
-              <span>{wishlistItems.length}</span>
+            <IconLink
+              to="/wishlist"
+              label="Wishlist"
+              count={wishlistItems.length}
+            >
               <IoHeartOutline />
-            </button>
-          </NavLink>
-          <NavLink className="mineBtnPage" to="/cart">
-            <button>
-              <span>{cartItems.length}</span>
+            </IconLink>
+            <IconLink to="/cart" label="Cart" count={cartItems.length}>
               <LiaShoppingBagSolid />
+            </IconLink>
+            <div className="account">{account}</div>
+            <button
+              type="button"
+              className="icon-link menu-button"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="nav-drawer"
+              onClick={openMenu}
+            >
+              <FaBars />
             </button>
-          </NavLink>
+          </div>
         </div>
-        <ul className="nav-links">
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/">
-              Home
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/shop">
-              Shop
-              <IoIosArrowDown />
-            </NavLink>
-            {/* <ul>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Women’s</li>
-              </NavLink>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Men’s</li>
-              </NavLink>
-              <NavLink className="nested-nav-link" to="/shop">
-                <li>Kids</li>
-              </NavLink>
-            </ul> */}
-          </li>
-          {/* <li className="nav-item">
-            <NavLink className="nav-link" to="/blog">
-              Blog
-            </NavLink>
-          </li> */}
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/about">
-              About Us
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink className="nav-link" to="/contact">
-              Contact
-            </NavLink>
-          </li>
-        </ul>
-        <div className="account">
-          {!user && (
-            <>
-              <NavLink to="/login">
-                <button>Login</button>
-              </NavLink>
-              /
-              <NavLink to="/register">
-                <button>Register</button>
-              </NavLink>
-            </>
-          )}
-        </div>
-      </div>
-      <div className={`overflow-color ${showingNav ? "active" : ""}`}></div>
-    </div>
+
+        {/*--------------------
+         - sm screen nav -
+        ---------------------*/}
+        <dialog
+          ref={drawerRef}
+          id="nav-drawer"
+          className="nav-drawer"
+          aria-label="Menu"
+          onClose={() => setMenuOpen(false)}
+          onClick={(e) => {
+            // A click that targets the dialog itself landed on the backdrop
+            if (e.target === e.currentTarget) closeMenu();
+          }}
+        >
+          <div className="drawer-sheet">
+            <div className="drawer-head">
+              <img src={logo} alt="Ashion Chic" width="105" height="54" />
+              <button
+                type="button"
+                className="icon-link"
+                aria-label="Close menu"
+                onClick={closeMenu}
+              >
+                <IoCloseSharp />
+              </button>
+            </div>
+            <nav aria-label="Mobile">
+              <ul>
+                {NAV_LINKS.map(({ to, label }) => (
+                  <li key={to}>
+                    <NavLink className="nav-link" to={to} onClick={closeMenu}>
+                      {label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="account">{account}</div>
+          </div>
+        </dialog>
+      </header>
+      <SearchDialog ref={searchRef} />
+    </>
   );
 };
 

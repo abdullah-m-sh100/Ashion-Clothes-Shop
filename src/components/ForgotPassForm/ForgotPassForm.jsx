@@ -1,22 +1,47 @@
-import "./ForgotPassForm.css";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { FiMail, FiSend } from "react-icons/fi";
+import AuthLayout from "../AuthLayout/AuthLayout";
+import AuthField from "../AuthLayout/AuthField";
+import image from "../../assets/blog/blog-5.jpg";
 
 const ForgotPassForm = () => {
-  return (
-    <div className="ForgotPassForm">
-      <div className="container-form">
-        <h2>Forgot Password</h2>
-        <p>Enter your email address to receive a password reset link.</p>
-        <form action="">
-          <input type="email" placeholder="Email" />
-          <button type="submit">Send Reset Link</button>
-        </form>
+  let [notice, setNotice] = useState("");
 
-        <p>
-          Remembered your password ? <Link to="/login">Login here</Link>
-        </p>
-      </div>
-    </div>
+  return (
+    <AuthLayout
+      title="Forgot password"
+      subtitle="Enter your email address to receive a password reset link."
+      image={image}
+      caption="We all forget sometimes"
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          setNotice("Password reset isn’t connected yet, so no email was sent.");
+        }}
+      >
+        <AuthField
+          label="Email"
+          icon={<FiMail />}
+          type="email"
+          autoComplete="email"
+          required
+        />
+        <button type="submit" className="pill-btn">
+          Send reset link
+          <FiSend aria-hidden="true" />
+        </button>
+        {notice && (
+          <p className="form-notice" role="status">
+            {notice}
+          </p>
+        )}
+      </form>
+      <p className="switch">
+        Remembered your password? <Link to="/login">Login here</Link>
+      </p>
+    </AuthLayout>
   );
 };
 

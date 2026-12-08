@@ -1,0 +1,26 @@
+/* about as wide as the product above, so the page reads as one column */
+.RelatedProducts {
+  max-width: 972px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.RelatedProducts .cards {
+  --columns: 4;
+  --gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px var(--gap);
+}
+.RelatedProducts .cards > * {
+  width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+}
+@media (max-width: 768px) {
+  .RelatedProducts {
+    padding: 0 16px 56px;
+  }
+  .RelatedProducts .cards {
+    --columns: 2;
+    --gap: 12px;
+  }
+}

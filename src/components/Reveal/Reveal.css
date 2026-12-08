@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: no-preference) {
+  .Reveal {
+    opacity: 0;
+    transition:
+      opacity 0.7s ease var(--delay),
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay),
+      scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay);
+  }
+  .Reveal.from-up {
+    translate: 0 40px;
+  }
+  .Reveal.from-left {
+    translate: -48px 0;
+  }
+  .Reveal.from-right {
+    translate: 48px 0;
+  }
+  .Reveal.from-zoom {
+    scale: 0.9;
+  }
+  .Reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}

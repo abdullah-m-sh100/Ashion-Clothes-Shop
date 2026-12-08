@@ -1,40 +1,68 @@
+/* Same width and side padding as the sections above */
 .Advertising {
-  min-height: 60vh;
-  background-image: url(../../assets/banner/banner-1.jpg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+/* The box keeps the photo's own ratio, so neither side gets cropped */
+.Advertising .banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1920 / 500;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f4f4f4 url(../../assets/banner/banner-1.jpg) center / cover
+    no-repeat;
 }
 .Advertising .Advertising-texts {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   text-align: center;
 }
 .Advertising .Advertising-texts p {
   color: var(--red-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  font-size: 20px;
 }
-.Advertising .Advertising-texts h1 {
-  font-weight: 100;
+.Advertising .Advertising-texts h2 {
+  margin: 4px 0 16px;
   font-family: var(--cookie-font);
-  font-size: 80px;
+  font-size: clamp(42px, 4.6vw, 62px);
+  font-weight: 400;
+  line-height: 1.15;
 }
-.Advertising .Advertising-texts .main-button {
-  font-size: 16px;
-}
-
-@media (max-width: 576px) {
-  .Advertising .Advertising-texts p {
-    font-size: 16px;
+/* Narrow screens: text on top, the two sides of the photo underneath */
+@media (max-width: 992px) {
+  .Advertising {
+    padding: 0 12px;
   }
-  .Advertising .Advertising-texts h1 {
-    font-size: 50px;
+  .Advertising .banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: auto;
+    border-radius: 20px;
+    background-image: none;
   }
-  .Advertising .Advertising-texts .main-button {
-    font-size: 13px;
+  .Advertising .Advertising-texts {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 36px 16px 20px;
+  }
+  .Advertising .banner::before,
+  .Advertising .banner::after {
+    content: "";
+    grid-row: 2;
+    height: 190px;
+    background: url(../../assets/banner/banner-1.jpg) no-repeat;
+    background-size: auto 100%;
+  }
+  /* the model */
+  .Advertising .banner::before {
+    background-position: 8% bottom;
+  }
+  /* the bag */
+  .Advertising .banner::after {
+    background-position: right bottom;
   }
 }

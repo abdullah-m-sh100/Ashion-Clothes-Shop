@@ -1,38 +1,21 @@
 .CartSection {
-  margin-top: 20px;
-  overflow-x: auto;
+  min-width: 0;
+  overflow-x: clip;
 }
-.CartSection table {
-  width: 100%;
-}
-.CartSection table tr {
+.CartSection ul {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+}
+.CartSection .actions {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  border-bottom: 1px solid #f2f2f2;
-  margin-bottom: 30px;
+  gap: 12px;
+  margin-top: 24px;
 }
-
-.CartSection table thead th {
-  text-align: center;
-  font-size: 18px;
-  text-transform: uppercase;
-  padding: 15px 0;
-}
-.CartSection table thead th.product {
-  text-align: start;
-  flex: 1;
-  min-width: 300px;
-}
-.CartSection table thead th:not(.product),
-.CartSection table tbody td:not(.cart_product__item) {
-  width: 130px;
-}
-.CartSection table tbody td.cart_product__item {
-  flex: 1;
-  min-width: 300px;
-}
-
-.CartSection table tbody {
-  border: 1px solid #000000;
+@media (max-width: 576px) {
+  .CartSection .actions {
+    flex-direction: column;
+  }
 }

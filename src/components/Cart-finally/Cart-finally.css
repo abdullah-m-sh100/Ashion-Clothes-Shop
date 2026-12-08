@@ -1,120 +1,74 @@
 .CartFinally {
-  margin: 50px 0;
+  position: sticky;
+  top: 96px;
 }
-.CartFinally .mainBtn {
+.CartFinally .summary {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 50px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 22px;
+  border-radius: 24px;
+  background-color: #f7f7f7;
 }
-.CartFinally .mainBtn button {
-  padding: 15px 30px;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.CartFinally .discount {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 50px;
-  flex-wrap: wrap;
-}
-.CartFinally .discount h3 {
+.CartFinally h2 {
   font-size: 18px;
+  font-weight: 800;
   text-transform: uppercase;
 }
-.CartFinally .discount .form {
+.CartFinally form {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 8px;
+  height: 50px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background-color: var(--white-color);
 }
-.CartFinally .discount .form form {
-  height: 60px;
-  width: 400px;
-  border: 1px solid #000;
-  border-radius: 50px;
-  padding: 3px 3px 3px 18px;
-  display: flex;
+.CartFinally form:focus-within {
+  border-color: var(--dark-color);
 }
-.CartFinally .discount .form form input {
+.CartFinally input {
   flex: 1;
-  background-color: transparent;
+  min-width: 0;
   border: none;
   outline: none;
+  background-color: transparent;
+  font-family: inherit;
 }
-.CartFinally .discount .form form button {
-  height: 100%;
-  width: 120px;
-  border-radius: 50px;
+.CartFinally form button {
+  align-self: stretch;
+  padding: 0 20px;
   border: none;
-  background-color: var(--red-color);
-  color: white;
-  font-size: 16px;
-  text-transform: uppercase;
+  border-radius: 999px;
+  background-color: var(--dark-color);
+  color: var(--white-color);
+  font-family: inherit;
   font-weight: 700;
   cursor: pointer;
 }
-.CartFinally .discount .box {
-  width: 290px;
-  background-color: #eee;
-  padding: 40px;
+.CartFinally .row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.CartFinally .discount .box > div {
-  width: 100%;
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 20px;
-}
-.CartFinally .discount .box div .row {
-  width: 100%;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
 }
-.CartFinally .discount .box div .row p {
-  font-weight: 700;
+.CartFinally .row.total {
+  padding-top: 16px;
+  border-top: 1px dashed #cccccc;
+  font-size: 20px;
+  font-weight: 800;
 }
-.CartFinally .discount .box div .row .price {
+.CartFinally .row.total p:last-child {
   color: var(--red-color);
 }
-.CartFinally .discount .box button {
-  width: 100%;
-  margin: auto;
-  background-color: var(--red-color);
-  padding: 20px;
-  border-radius: 30px;
-  border: none;
-  color: white;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-@media (max-width: 1200px) {
-  .CartFinally .mainBtn {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .CartFinally .discount .box {
-    width: 100%;
+@media (prefers-reduced-motion: no-preference) {
+  .CartFinally .row.total p:last-child {
+    animation: pop 0.35s ease-out;
   }
 }
-@media (max-width: 768px) {
-  .CartFinally .discount {
-    justify-content: center;
-  }
-  .CartFinally .discount .form {
-    flex-direction: column;
-  }
-  .CartFinally .discount .form form {
-    width: 100%;
+@media (max-width: 992px) {
+  .CartFinally {
+    position: static;
   }
 }

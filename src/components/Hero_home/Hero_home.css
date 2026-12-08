@@ -1,83 +1,204 @@
-.HeroHome .row {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.HeroHome {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
 }
-.HeroHome .row .col-1 {
-  background-image: url(../../assets/categories/category-1.jpg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+
+/* ===== Main banner ===== */
+.HeroHome .hero-banner {
   position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(440px, 56vh, 540px);
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #fbe3d7;
 }
-.HeroHome .row .col-1 .cat-texts h1 {
-  font-size: 80px;
-  font-family: var(--comic-font);
-}
-.HeroHome .row .col-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.HeroHome .row .col-2 > div {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-}
-.HeroHome .row .col-2 > div.cat-1 {
-  background-image: url(../../assets/categories/category-2.jpg);
-}
-.HeroHome .row .col-2 > div.cat-2 {
-  background-image: url(../../assets/categories/category-3.jpg);
-}
-.HeroHome .row .col-2 > div.cat-3 {
-  background-image: url(../../assets/categories/category-4.jpg);
-}
-.HeroHome .row .col-2 > div.cat-4 {
-  background-image: url(../../assets/categories/category-5.jpg);
-}
-.HeroHome .row .col-2 .cat-texts h2 {
-  font-size: 20px;
-}
-.HeroHome .row .cat-texts {
-  max-width: 480px;
+.HeroHome .hero-banner > img {
   position: absolute;
-  top: 50%;
-  left: 10%;
-  transform: translateY(-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
 }
-.HeroHome .row .cat-texts p {
+.HeroHome .hero-copy {
+  position: relative;
+  max-width: 560px;
+  padding-left: 64px;
+}
+.HeroHome .eyebrow {
+  color: var(--red-color);
+  font-family: var(--cookie-font);
+  font-size: 34px;
+  line-height: 1.2;
+}
+.HeroHome h1 {
+  margin: 4px 0 16px;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.HeroHome .lead {
+  max-width: 340px;
+  margin-bottom: 28px;
+  color: #4a4a4a;
   font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ===== Category cards ===== */
+.HeroHome .hero-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.HeroHome .category-card {
+  position: relative;
+  display: block;
+  height: 270px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--dark-color);
+}
+.HeroHome .category-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+.HeroHome .category-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: calc(100% - 24px);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background-color: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(10px);
+}
+.HeroHome .category-label strong {
+  display: block;
+  font-size: 15px;
+}
+.HeroHome .category-label small {
+  display: block;
   color: var(--gray-color);
-  line-height: 1.5;
+  font-size: 12px;
 }
-@media (max-width: 1200px) {
-  .HeroHome .row {
-    height: auto;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+.HeroHome .category-label svg {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.HeroHome .category-card:hover .category-label svg {
+  color: var(--red-color);
+}
+
+.HeroHome .category-card:focus-visible {
+  outline: 3px solid var(--red-color);
+  outline-offset: 3px;
+}
+
+/* ===== Motion ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .HeroHome .hero-copy > * {
+    animation: hero-rise 0.7s ease-out backwards;
   }
-  .HeroHome .row .col-1 {
-    min-height: 100vh;
+  .HeroHome .hero-copy > :nth-child(2) {
+    animation-delay: 0.1s;
   }
-  .HeroHome .row .col-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .HeroHome .hero-copy > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .HeroHome .hero-copy > :nth-child(4) {
+    animation-delay: 0.3s;
+  }
+  .HeroHome .category-card > img,
+  .HeroHome .category-label svg {
+    transition: transform 0.4s ease;
+  }
+  .HeroHome .category-card:hover > img {
+    transform: scale(1.06);
+  }
+  .HeroHome .category-card:hover .category-label svg {
+    transform: translate(2px, -2px);
   }
 }
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (max-width: 992px) {
+  .HeroHome .hero-copy {
+    max-width: 55%;
+    padding-left: 32px;
+  }
+  .HeroHome .hero-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 576px) {
-  .HeroHome .row .col-1 {
+  .HeroHome {
+    padding: 12px 12px 0;
   }
-  .HeroHome .row .col-1 .cat-texts h1 {
-    font-size: 40px;
+  /* Text above the photo, so it never covers the model */
+  .HeroHome .hero-banner {
+    flex-direction: column;
+    height: auto;
+    border-radius: 20px;
   }
-  .HeroHome .row .cat-texts p {
+  .HeroHome .hero-banner > img {
+    position: static;
+    order: 1;
+    flex-shrink: 0;
+    /* The model sits 76% across the photo: shift it so she is centred. */
+    /* The uncovered edge has the same colour as the photo's background. */
+    align-self: flex-start;
+    width: 509px;
+    height: 340px;
+    margin-left: calc(50% - 388px);
+  }
+  .HeroHome .hero-copy {
+    max-width: none;
+    padding: 28px 20px 16px;
+    text-align: center;
+  }
+  .HeroHome .lead {
+    margin: 0 auto 20px;
     font-size: 14px;
   }
-  .HeroHome .row .col-2 {
-    grid-template-columns: 1fr;
+  .HeroHome .hero-categories {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .HeroHome .category-card {
+    height: 210px;
+    border-radius: 16px;
+  }
+  .HeroHome .category-label {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: space-between;
+    gap: 6px;
+    max-width: none;
+    padding: 8px 10px;
+  }
+  .HeroHome .category-label strong {
+    font-size: 13px;
+  }
+  .HeroHome .category-label svg {
+    font-size: 15px;
   }
 }

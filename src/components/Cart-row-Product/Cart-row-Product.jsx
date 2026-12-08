@@ -1,47 +1,62 @@
+import { Link } from "react-router-dom";
+import { FiMinus, FiPlus, FiX } from "react-icons/fi";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
-import CartItemProduct from "../cart-item-Product/Cart-item-Product";
 import "./Cart-row-Product.css";
-import { CgClose } from "react-icons/cg";
 
 const CartRowProduct = ({ item }) => {
   let { removeFromCart, incrementQuantity, decrementQuantity } =
     useCartContext();
+  const detailsPath = `/productDetails/${item.id}`;
 
   return (
-    <>
-      <tr className="item-row">
-        <td className="cart_product__item">
-          <CartItemProduct item={item} />
-        </td>
-        <td className="cart_price">$ {item.new_price}</td>
-        <td className="cart_quantity">
-          <div>
-            <span
-              onClick={() => {
-                decrementQuantity(item.id);
-              }}
-            >
-              -
-            </span>
-            <span>{item.quantity}</span>
-            <span
-              onClick={() => {
-                incrementQuantity(item.id);
-              }}
-            >
-              +
-            </span>
-          </div>
-        </td>
-        <td className="cart_total">$ {item.new_price * item.quantity}</td>
-        <td className="cart_delete">
-          <span onClick={() => removeFromCart(item.id)}>
-            <CgClose />
-          </span>
-        </td>
-      </tr>
+    <div className="CartRow">
+      <Link className="thumb" to={detailsPath}>
+        <img src={item.image} alt="" />
+      </Link>
 
-    </>
+      <div className="info">
+        <Link to={detailsPath}>{item.title}</Link>
+        <p>
+          {item.brand} · ${item.new_price}
+        </p>
+        {item.selectedSize && (
+          <p>
+            Size: {item.selectedSize} · {item.selectedColor}
+          </p>
+        )}
+      </div>
+
+      <div className="quantity">
+        <button
+          type="button"
+          aria-label={`Decrease quantity of ${item.title}`}
+          disabled={item.quantity <= 1}
+          onClick={() => decrementQuantity(item.id)}
+        >
+          <FiMinus />
+        </button>
+        {/* the key restarts the pop animation on every change */}
+        <span key={item.quantity}>{item.quantity}</span>
+        <button
+          type="button"
+          aria-label={`Increase quantity of ${item.title}`}
+          onClick={() => incrementQuantity(item.id)}
+        >
+          <FiPlus />
+        </button>
+      </div>
+
+      <p className="total">${(item.new_price * item.quantity).toFixed(2)}</p>
+
+      <button
+        type="button"
+        className="remove"
+        aria-label={`Remove ${item.title}`}
+        onClick={() => removeFromCart(item.id)}
+      >
+        <FiX />
+      </button>
+    </div>
   );
 };
 

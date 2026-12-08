@@ -1,100 +1,67 @@
 import { Link } from "react-router-dom";
-import "./Login_form.css";
 import { useState } from "react";
+import { FiArrowRight, FiLock, FiMail } from "react-icons/fi";
+import AuthLayout from "../AuthLayout/AuthLayout";
+import AuthField from "../AuthLayout/AuthField";
+import image from "../../assets/blog/blog-1.jpg";
 
-import { IoIosWarning } from "react-icons/io";
-import { IoClose } from "react-icons/io5";
-// import { useNavigate } from "react-router";
-import Loading from "../Loading/Loading";
-/*--------------------
-   - Start component -
----------------------*/
 const LoginForm = () => {
-  const user = false;
-  const loading = false;
-  const error = false;
-  // let navigate = useNavigate();
-  /*--------------------
-   - Start useStates -
-  ---------------------*/
-  let [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-  let [warning, setWarning] = useState("");
+  let [formData, setFormData] = useState({ email: "", password: "" });
+  let [notice, setNotice] = useState("");
 
-  /*--------------------
-   - Start functions -
-  ---------------------*/
   const handleLoginSubmit = (e) => {
-
-    console.log(e);
-    console.log("LoginSubmit");
+    e.preventDefault();
+    setNotice("Sign-in isn’t connected to a server yet.");
   };
 
-  /*--------------------
-   - in loading -
-  ---------------------*/
-  if (loading) {
-    return <Loading />;
-  }
-
-  /*--------------------
-   - if user exist -
-  ---------------------*/
-  if (user || error) {
-    return <ErrorPage />;
-  }
-
-  /*--------------------
-   - if user not exist -
-  ---------------------*/
-  if (!user) {
-    return (
-      <div className="LoginForm">
-        <div className="container-form">
-          <h2>Login</h2>
-          <form action="">
-            <input
-              type="email"
-              placeholder="Email"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={formData.password}
-              onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
-              }
-            />
-            <button type="submit" onClick={(e) => handleLoginSubmit(e)}>
-              Login
-            </button>
-            {warning && (
-              <p className="warning">
-                <div>
-                  <IoIosWarning /> {warning}
-                </div>
-                <span onClick={() => setWarning("")}>
-                  <IoClose />
-                </span>
-              </p>
-            )}
-          </form>
-          <Link to="/forgotPassword">
-            <span className="forgot">Forgot Password?</span>
-          </Link>
-          <p>
-            Don't have an account? <Link to="/register">Register here</Link>
-          </p>
+  return (
+    <AuthLayout
+      title="Login"
+      subtitle="Welcome back. Sign in to continue."
+      image={image}
+      caption="Style that feels like you"
+    >
+      <form onSubmit={handleLoginSubmit}>
+        <AuthField
+          label="Email"
+          icon={<FiMail />}
+          type="email"
+          autoComplete="email"
+          required
+          value={formData.email}
+          onChange={(e) =>
+            setFormData({ ...formData, email: e.target.value })
+          }
+        />
+        <AuthField
+          label="Password"
+          icon={<FiLock />}
+          type="password"
+          autoComplete="current-password"
+          required
+          value={formData.password}
+          onChange={(e) =>
+            setFormData({ ...formData, password: e.target.value })
+          }
+        />
+        <div className="row-between">
+          <Link to="/forgotPassword">Forgot password?</Link>
         </div>
-      </div>
-    );
-  }
+        <button type="submit" className="pill-btn">
+          Login
+          <FiArrowRight aria-hidden="true" />
+        </button>
+        {notice && (
+          <p className="form-notice" role="status">
+            {notice}
+          </p>
+        )}
+      </form>
+      <p className="switch">
+        Don&apos;t have an account? <Link to="/register">Register here</Link>
+      </p>
+    </AuthLayout>
+  );
 };
 
 export default LoginForm;

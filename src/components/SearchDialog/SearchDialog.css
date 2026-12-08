@@ -1,0 +1,254 @@
+.SearchDialog {
+  width: min(760px, calc(100% - 24px));
+  max-width: none;
+  max-height: 80dvh;
+  margin: 10dvh auto auto;
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--white-color);
+  color: var(--dark-color);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.3);
+}
+.SearchDialog::backdrop {
+  background-color: rgb(17 17 17 / 0.55);
+  backdrop-filter: blur(4px);
+}
+body:has(.SearchDialog[open]) {
+  overflow: hidden;
+}
+.SearchDialog .panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 80dvh;
+}
+
+/* ===== Search bar ===== */
+.SearchDialog .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #eeeeee;
+}
+.SearchDialog form {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: #f4f4f4;
+}
+.SearchDialog form:focus-within {
+  border-color: var(--dark-color);
+  background-color: var(--white-color);
+}
+.SearchDialog form svg {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+.SearchDialog input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-family: inherit;
+  /* 16px stops iOS from zooming into the field */
+  font-size: 16px;
+}
+/* The browser's own clear icon looks like a second close button */
+.SearchDialog input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.SearchDialog button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--dark-color);
+  font-size: 20px;
+  cursor: pointer;
+}
+.SearchDialog .close-btn:hover {
+  background-color: #f4f4f4;
+}
+
+/* ===== Results ===== */
+.SearchDialog .results {
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.SearchDialog .summary {
+  margin-bottom: 12px;
+  color: var(--gray-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.SearchDialog ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.SearchDialog li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+}
+.SearchDialog li:hover {
+  border-color: var(--dark-color);
+}
+.SearchDialog li a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  border-radius: 12px;
+  color: var(--dark-color);
+}
+.SearchDialog li img {
+  flex-shrink: 0;
+  width: 66px;
+  height: 84px;
+  border-radius: 10px;
+  background-color: #ebebeb;
+  object-fit: contain;
+}
+.SearchDialog .info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.SearchDialog .name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.SearchDialog .brand {
+  color: var(--gray-color);
+  font-size: 12px;
+}
+.SearchDialog .price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+.SearchDialog .price del {
+  color: #999;
+  font-size: 12px;
+}
+.SearchDialog .cart-btn {
+  background-color: #f4f4f4;
+}
+.SearchDialog .cart-btn:hover {
+  background-color: var(--dark-color);
+  color: var(--white-color);
+}
+.SearchDialog .cart-btn.in-cart {
+  background-color: var(--red-color);
+  color: var(--white-color);
+}
+
+.SearchDialog .no-match {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 8px;
+  text-align: center;
+}
+.SearchDialog .no-match svg {
+  color: #bbbbbb;
+  font-size: 42px;
+}
+.SearchDialog .no-match a {
+  padding: 11px 24px;
+  border-radius: 999px;
+  background-color: var(--dark-color);
+  color: var(--white-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.SearchDialog a:focus-visible,
+.SearchDialog button:focus-visible {
+  outline: 2px solid var(--red-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .SearchDialog,
+  .SearchDialog::backdrop {
+    transition:
+      opacity 0.25s,
+      translate 0.25s,
+      display 0.25s,
+      overlay 0.25s;
+    transition-behavior: allow-discrete;
+  }
+  .SearchDialog:not([open]),
+  .SearchDialog:not([open])::backdrop {
+    opacity: 0;
+  }
+  .SearchDialog:not([open]) {
+    translate: 0 -16px;
+  }
+  @starting-style {
+    .SearchDialog[open],
+    .SearchDialog[open]::backdrop {
+      opacity: 0;
+    }
+    .SearchDialog[open] {
+      translate: 0 -16px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .SearchDialog ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Phones: use the whole screen */
+@media (max-width: 576px) {
+  .SearchDialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .SearchDialog .panel {
+    height: 100%;
+    max-height: none;
+  }
+  .SearchDialog .search-bar {
+    padding: 12px;
+  }
+  .SearchDialog .results {
+    padding: 12px;
+  }
+}

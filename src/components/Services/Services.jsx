@@ -1,54 +1,42 @@
 import "./Services.css";
+import Reveal from "../Reveal/Reveal";
 
-import { FaCar } from "react-icons/fa6";
-import { ImLifebuoy } from "react-icons/im";
-import { FaHeadphones } from "react-icons/fa";
-import { FaRegMoneyBillAlt } from "react-icons/fa";
+import { FiHeadphones, FiRefreshCcw, FiShield, FiTruck } from "react-icons/fi";
+
+const SERVICES = [
+  { title: "Free Shipping", text: "On all orders over $99", icon: <FiTruck /> },
+  {
+    title: "Money Back Guarantee",
+    text: "If there is a problem with your item",
+    icon: <FiRefreshCcw />,
+  },
+  {
+    title: "Online Support 24/7",
+    text: "Dedicated support",
+    icon: <FiHeadphones />,
+  },
+  { title: "Secure Payment", text: "100% secure payment", icon: <FiShield /> },
+];
 
 const Services = () => {
   return (
-    <div className="Services">
-      <div className="container">
-        <div className="row">
-          <div className="box">
-            <div className="icon">
-              <FaCar />
+    <section className="Services" aria-label="Our services">
+      <ul>
+        {SERVICES.map(({ title, text, icon }, i) => (
+          <Reveal as="li" key={title} delay={i * 110}>
+            <div className="service-card">
+              <span className="icon" aria-hidden="true">
+                {icon}
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             </div>
-            <div className="texts">
-              <h1>Free Shipping</h1>
-              <p>For all oder over $99</p>
-            </div>
-          </div>
-          <div className="box">
-            <div className="icon">
-              <FaRegMoneyBillAlt />
-            </div>
-            <div className="texts">
-              <h1>Money Back Guarantee</h1>
-              <p>If good have Problems</p>
-            </div>
-          </div>
-          <div className="box">
-            <div className="icon">
-              <ImLifebuoy />
-            </div>
-            <div className="texts">
-              <h1>Online Support 24/7</h1>
-              <p>Dedicated support</p>
-            </div>
-          </div>
-          <div className="box">
-            <div className="icon">
-              <FaHeadphones />
-            </div>
-            <div className="texts">
-              <h1>Payment Secure</h1>
-              <p>100% secure payment</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
   );
 };
 

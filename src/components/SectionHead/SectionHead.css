@@ -1,0 +1,45 @@
+.SectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.SectionHead p {
+  color: var(--red-color);
+  font-family: var(--cookie-font);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.SectionHead h2 {
+  position: relative;
+  padding-bottom: 14px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.SectionHead h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--red-color);
+  translate: -50% 0;
+}
+.SectionHead > :nth-child(n + 3) {
+  margin-top: 24px;
+}
+/* the underline draws itself once the heading appears */
+@media (prefers-reduced-motion: no-preference) {
+  .SectionHead h2::after {
+    width: 0;
+    transition: width 0.7s ease 0.35s;
+  }
+  .SectionHead.is-visible h2::after {
+    width: 56px;
+  }
+}

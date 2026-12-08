@@ -1,55 +1,165 @@
 .AboutSection {
-  padding: 50px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 24px 88px;
+  /* sideways reveals must not widen the page */
+  overflow-x: clip;
 }
-.AboutSection .text-1 h2 {
-  margin-bottom: 10px;
-  font-size: 18px;
-  font-weight: 500;
+.AboutSection .split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 56px;
+}
+.AboutSection .eyebrow {
+  margin: 0;
+  color: var(--red-color);
+  font-family: var(--cookie-font);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.AboutSection h2 {
+  margin-bottom: 18px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  text-transform: uppercase;
 }
 .AboutSection p {
-  margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
+  margin-bottom: 14px;
   color: var(--gray-color);
+  font-size: 15px;
+  line-height: 1.8;
 }
-.AboutSection .text-2 {
+.AboutSection .collage {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 50px;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-bottom: 48px;
 }
-.AboutSection .text-2 h3 {
-  margin-top: 20px;
-  margin-bottom: 10px;
-  font-size: 18px;
-  font-weight: 500;
+.AboutSection .collage img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.12);
 }
-.AboutSection .text-2 ul {
-  padding-left: 15px;
-  list-style: outside;
-  margin-bottom: 20px;
+.AboutSection .collage img:last-child {
+  margin-top: 48px;
 }
-.AboutSection .text-2 ul li {
-  line-height: 1.4;
-  margin-bottom: 10px;
+.AboutSection .head {
+  margin-bottom: 14px;
+  text-align: center;
 }
-.AboutSection .text-2 ul li span {
-  font-weight: 600;
+.AboutSection .values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
-.AboutSection .text-3 span {
+.AboutSection .values li {
+  display: flex;
+}
+.AboutSection .value-card {
+  flex: 1;
+  padding: 28px 22px;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  background-color: rgb(255 255 255 / 0.85);
+}
+.AboutSection .value-card .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background-color: #fbeaea;
+  color: var(--red-color);
+  font-size: 22px;
+}
+.AboutSection .value-card h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+.AboutSection .value-card p {
+  margin: 0;
+  font-size: 13px;
+}
+.AboutSection .story-image img {
   display: block;
-  margin-bottom: 10px;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 24px;
+  object-fit: cover;
 }
-.AboutSection .text-3 button {
-  padding: 15px 30px;
-  border-radius: 30px;
-  border: none;
+.AboutSection .why {
+  padding: 56px 24px;
+  border-radius: 28px;
+  background-color: var(--dark-color);
+  color: var(--white-color);
+  text-align: center;
+}
+.AboutSection .why p {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  color: #cccccc;
+}
+.AboutSection .why .pill-btn {
+  border-color: var(--white-color);
+  background-color: var(--white-color);
+  color: var(--dark-color);
+}
+.AboutSection .why .pill-btn:hover {
+  border-color: var(--red-color);
   background-color: var(--red-color);
-  color: white;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 10px;
+  color: var(--white-color);
 }
-@media (min-width: 576px) {
+@media (prefers-reduced-motion: no-preference) {
+  .AboutSection .collage img {
+    animation: collage-float 5s ease-in-out infinite alternate;
+  }
+  .AboutSection .collage img:last-child {
+    animation-delay: -2.5s;
+  }
+  .AboutSection .value-card {
+    transition:
+      translate 0.3s,
+      box-shadow 0.3s;
+  }
+  .AboutSection .value-card:hover {
+    translate: 0 -8px;
+    box-shadow: 0 18px 36px rgb(0 0 0 / 0.1);
+  }
+  .AboutSection .value-card .icon {
+    transition: rotate 0.4s;
+  }
+  .AboutSection .value-card:hover .icon {
+    rotate: 360deg;
+  }
+}
+@keyframes collage-float {
+  to {
+    translate: 0 -16px;
+  }
+}
+@media (max-width: 992px) {
+  .AboutSection .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .AboutSection .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 576px) {
+  .AboutSection {
+    gap: 56px;
+    padding: 40px 12px 56px;
+  }
+  .AboutSection .values {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

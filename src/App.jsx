@@ -13,7 +13,6 @@ import Wishlist from "./Pages/Wishlist/Wishlist";
 import ProductDetails from "./Pages/ProductDetails/ProductDetails";
 import Profile from "./Pages/Profile/Profile";
 import ErrorPage from "./Pages/errorPage/errorPage";
-import Search from "./Pages/Search/Search";
 import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
@@ -33,7 +32,6 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/productDetails/:id" element={<ProductDetails />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/search" element={<Search />} />
         <Route path="/*" element={<ErrorPage />} />
       </Routes>
     </>

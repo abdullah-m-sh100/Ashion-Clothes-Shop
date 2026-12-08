@@ -1,21 +1,73 @@
 .BestProductCard {
   display: flex;
-  align-items: start;
-  gap: 30px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 16px;
+  color: var(--dark-color);
+}
+.BestProductCard:hover {
+  background-color: var(--white-color);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.07);
+}
+.BestProductCard img {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  background-color: #ebebeb;
+  object-fit: contain;
 }
 .BestProductCard .test-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: start;
-  gap: 5px;
+  gap: 6px;
+  min-width: 0;
 }
 .BestProductCard .name {
-  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 .BestProductCard .stars {
-  color: #efcb00;
-  font-size: 12px;
+  display: flex;
+  gap: 2px;
+  color: #f5b301;
+  font-size: 11px;
 }
 .BestProductCard .price {
-  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.BestProductCard .price .sale {
+  color: var(--red-color);
+}
+.BestProductCard .price del {
+  color: #999;
+  font-size: 12px;
+  font-weight: 500;
+}
+.BestProductCard .arrow {
+  flex-shrink: 0;
+  color: var(--red-color);
+  font-size: 18px;
+  opacity: 0;
+}
+.BestProductCard:hover .arrow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .BestProductCard {
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .BestProductCard .arrow {
+    transition: opacity 0.25s;
+  }
 }

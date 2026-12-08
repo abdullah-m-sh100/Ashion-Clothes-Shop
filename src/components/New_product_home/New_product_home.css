@@ -1,76 +1,117 @@
+/* Same width and side padding as the hero above */
 .NewProductHome {
-  padding: 50px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px 24px;
 }
-.NewProductHome .container .head-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px 30px;
-  margin-bottom: 30px;
-}
-.NewProductHome .container .head-section h1 {
-  font-size: 30px;
-  font-weight: 600;
+.NewProductHome .filter {
   position: relative;
-  padding-bottom: 10px;
-}
-.NewProductHome .container .head-section h1:before {
-  content: "";
-  height: 3px;
-  width: 50%;
-  background-color: var(--red-color);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-.NewProductHome .container .head-section ul {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.NewProductHome .container .head-section ul li {
-  padding-bottom: 5px;
-  cursor: pointer;
-  position: relative;
-}
-.NewProductHome .container .head-section ul li::before {
-  content: "";
-  height: 2px;
-  width: 0;
-  background-color: var(--red-color);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  transition: 0.3s;
-}
-.NewProductHome .container .head-section ul li:hover:before,
-.NewProductHome .container .head-section ul li.active:before {
-  width: 100%;
-}
-.NewProductHome .container .all-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 30px 20px;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  width: min(520px, 100%);
+  padding: 5px;
+  border-radius: 999px;
+  background-color: #f3f3f3;
+}
+/* Sliding highlight */
+.NewProductHome .filter::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / var(--tabs));
+  border-radius: 999px;
+  background-color: var(--dark-color);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+  translate: calc(var(--active) * 100%) 0;
+}
+.NewProductHome .filter button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--gray-color);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.NewProductHome .filter button:hover {
+  color: var(--dark-color);
+}
+.NewProductHome .filter button[aria-pressed="true"] {
+  color: var(--white-color);
+}
+.NewProductHome .filter .count {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background-color: var(--white-color);
+  color: var(--gray-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.NewProductHome .filter button[aria-pressed="true"] .count {
+  background-color: var(--red-color);
+  color: var(--white-color);
+}
+.NewProductHome .all-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 20px;
+}
+.NewProductHome .view-all {
+  display: flex;
+  width: fit-content;
+  margin: 48px auto 0;
+}
+.NewProductHome .filter button:focus-visible {
+  outline: 2px solid var(--red-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .NewProductHome .filter::before {
+    transition: translate 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .NewProductHome .filter button,
+  .NewProductHome .filter .count {
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+}
+
+@media (max-width: 992px) {
+  .NewProductHome .all-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 768px) {
-  .NewProductHome .container .all-cards {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  .NewProductHome {
+    padding: 48px 12px;
+  }
+  .NewProductHome .all-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
   }
 }
-@media (max-width: 768px) {
-  .NewProductHome .container .head-section {
-    align-items: center;
-    justify-content: center;
+@media (max-width: 576px) {
+  /* Four tabs share the narrow width, so the counts are hidden */
+  .NewProductHome .filter .count {
+    display: none;
   }
-  .NewProductHome .container .head-section h1 {
-    font-size: 20px;
-  }
-  .NewProductHome .container .head-section ul {
-    justify-content: center;
-  }
-  .NewProductHome .container .head-section ul li {
-    font-size: 14px;
+  .NewProductHome .filter button {
+    height: 36px;
+    font-size: 12px;
   }
 }

@@ -1,54 +1,63 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { FiArrowRight, FiTag } from "react-icons/fi";
 import "./Cart-finally.css";
+import Reveal from "../Reveal/Reveal";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 
 const CartFinally = () => {
-  let { cartItems, clearCart } = useCartContext();
+  let { cartItems } = useCartContext();
+  const [notice, setNotice] = useState("");
   const subtotal = cartItems.reduce(
     (acc, item) => acc + item.new_price * item.quantity,
     0,
   );
 
   return (
-    <div className="CartFinally">
-      <div className="container">
-        <div className="mainBtn">
-          <Link to="/shop">
-            <button>Continue Shopping</button>
-          </Link>
-          <button
-            onClick={() => {
-              clearCart();
-            }}
-          >
-            Clear cart
-          </button>
+    <Reveal as="aside" from="right" className="CartFinally">
+      <div className="summary">
+        <h2>Cart total</h2>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setNotice("Coupon codes aren’t connected yet.");
+          }}
+        >
+          <FiTag aria-hidden="true" />
+          <input
+            type="text"
+            placeholder="Coupon code"
+            aria-label="Coupon code"
+            required
+          />
+          <button type="submit">Apply</button>
+        </form>
+
+        <div className="row">
+          <p>Subtotal</p>
+          <p>${subtotal.toFixed(2)}</p>
         </div>
-        <div className="discount">
-          <div className="form">
-            <h3>Discount codes</h3>
-            <form action="">
-              <input type="text" placeholder="Enter your coupon code" />
-              <button>Apply</button>
-            </form>
-          </div>
-          <div className="box">
-            <div>
-              <h3>Cart total</h3>
-              <div className="row">
-                <p>Subtotal</p>
-                <p className="price">$ {subtotal.toFixed(1)}</p>
-              </div>
-              <div className="row">
-                <p>Total</p>
-                <p className="price">$ {subtotal.toFixed(1)}</p>
-              </div>
-            </div>
-            <button>Proceed to checkout</button>
-          </div>
+        <div className="row total">
+          <p>Total</p>
+          <p key={subtotal}>${subtotal.toFixed(2)}</p>
         </div>
+
+        <button
+          type="button"
+          className="pill-btn"
+          onClick={() => setNotice("Checkout isn’t connected yet.")}
+        >
+          Proceed to checkout
+          <FiArrowRight aria-hidden="true" />
+        </button>
+
+        {notice && (
+          <p className="form-notice" role="status">
+            {notice}
+          </p>
+        )}
       </div>
-    </div>
+    </Reveal>
   );
 };
 

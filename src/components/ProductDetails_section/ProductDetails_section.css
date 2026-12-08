@@ -1,233 +1,303 @@
 .ProductDetailsSection {
-  margin-bottom: 100px;
-}
-
-.MainProductDetails {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto;
-
-  gap: 50px;
-  margin: 50px 0;
-}
-
-.MainProductDetails .imagesProductDetails .active-image img {
-  width: 100%;
-}
-.MainProductDetails .MainProductInfo {
-  max-width: 500px;
-  display: flex;
+  grid-template-columns: minmax(0, 420px) minmax(0, 440px);
+  justify-content: center;
   align-items: start;
-  flex-direction: column;
-  gap: 10px;
-}
-.MainProductDetails .MainProductInfo .name {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 28px;
-}
-.MainProductDetails .MainProductInfo .brand {
-  font-size: 14px;
-  color: #444444;
+  gap: 64px;
+  padding: 24px 24px 96px;
 }
 
-.MainProductDetails .MainProductInfo .reviews {
+.ProductDetailsSection .photo {
+  position: sticky;
+  top: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #f2f2f2;
+}
+.ProductDetailsSection .photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.ProductDetailsSection .info {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.ProductDetailsSection .brand {
+  margin-bottom: -16px;
+  color: var(--gray-color);
   font-size: 12px;
-}
-.MainProductDetails .MainProductInfo .price {
-  display: flex;
-  align-items: end;
-  gap: 18px;
-  margin: 20px 0;
-}
-.MainProductDetails .MainProductInfo .price .new-price {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--red-color);
-}
-.MainProductDetails .MainProductInfo .price .old-price {
-  font-size: 20px;
   font-weight: 600;
-  color: #b1b0b0;
-  text-decoration: line-through;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.MainProductDetails .MainProductInfo .details {
-  color: #444444;
-  font-size: 15px;
-  line-height: 1.6;
-  margin-bottom: 28px;
+.ProductDetailsSection h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
 }
-.MainProductDetails .MainProductInfo .quantity {
+.ProductDetailsSection .rating {
   display: flex;
   align-items: center;
+  gap: 10px;
+  margin-top: -14px;
+  color: var(--gray-color);
+  font-size: 13px;
+}
+.ProductDetailsSection .rating span {
+  display: flex;
+  gap: 2px;
+  color: #f5b301;
+}
+.ProductDetailsSection .price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.ProductDetailsSection .price del {
+  color: #999999;
+  font-size: 16px;
+  font-weight: 400;
+}
+.ProductDetailsSection .price span {
+  color: var(--red-color);
+  font-size: 14px;
+}
+.ProductDetailsSection .description {
+  color: var(--gray-color);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ===== Color and size ===== */
+.ProductDetailsSection fieldset {
+  min-width: 0;
+  border: none;
+}
+.ProductDetailsSection legend {
+  margin-bottom: 10px;
+  color: var(--gray-color);
+  font-size: 13px;
+}
+.ProductDetailsSection legend strong {
+  color: var(--dark-color);
+  font-weight: 600;
+}
+.ProductDetailsSection .colors,
+.ProductDetailsSection .sizes {
+  display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
-.MainProductDetails .MainProductInfo .quantity div {
+.ProductDetailsSection button:not(.pill-btn) {
+  border: 1px solid #e5e5e5;
+  background-color: var(--white-color);
+  color: var(--dark-color);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ProductDetailsSection button:disabled {
+  cursor: not-allowed;
+}
+.ProductDetailsSection .colors button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.ProductDetailsSection .colors button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--white-color),
+    0 0 0 3px var(--dark-color);
+}
+.ProductDetailsSection .sizes button {
+  min-width: 46px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.ProductDetailsSection .sizes button:hover:not(:disabled),
+.ProductDetailsSection .sizes button[aria-pressed="true"] {
+  border-color: var(--dark-color);
+}
+.ProductDetailsSection .sizes button[aria-pressed="true"] {
+  background-color: var(--dark-color);
+  color: var(--white-color);
+}
+.ProductDetailsSection fieldset:disabled button[aria-pressed="false"] {
+  opacity: 0.4;
+}
+
+/* ===== Buy row ===== */
+.ProductDetailsSection .buy {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
-.MainProductDetails .MainProductInfo .quantity .quantityOfNumber {
-  height: 50px;
-  width: 150px;
-  border: 1px solid #ebebeb;
-  border-radius: 50px;
-  padding: 0 20px;
-  overflow: hidden;
-  display: inline-block;
+.ProductDetailsSection .quantity {
   display: flex;
   align-items: center;
-  user-select: none;
-}
-.MainProductDetails .MainProductInfo .quantity .quantityOfNumber input {
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border: none;
-  outline: none;
-  text-align: center;
-}
-.MainProductDetails .MainProductInfo .quantity .quantityOfNumber span {
-  display: block;
-  display: flex;
-  align-items: center;
-  height: 100%;
-  cursor: pointer;
-  user-select: none;
-}
-.MainProductDetails .MainProductInfo .quantity .MainBtns .add-to-cart {
   height: 50px;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 15px 30px;
-  background-color: var(--red-color);
-  color: white;
-  border-radius: 30px;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  padding: 0 4px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
 }
-.MainProductDetails .MainProductInfo .quantity .MainBtns .add-to-cart svg {
-  font-size: 18px;
-}
-.MainProductDetails .MainProductInfo .quantity .MainBtns .add-to-wishlist {
-  height: 50px;
-  width: 50px;
-  border: 1px solid #ebebeb;
-  background-color: transparent;
-  color: var(--red-color);
-  border-radius: 50%;
-  line-height: 50px;
-  text-align: center;
-  padding-top: 1px;
+.ProductDetailsSection .quantity button:not(.pill-btn) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 25px;
-  cursor: pointer;
-}
-.ProductDetailsSection.in-wishlist
-  .MainProductDetails
-  .MainProductInfo
-  .quantity
-  .MainBtns
-  .add-to-wishlist {
-  color: white;
-  background-color: var(--red-color);
-}
-.MainProductDetails .MainProductInfo hr {
-  width: 100%;
-  height: 2px;
+  width: 38px;
+  height: 38px;
   border: none;
-  background-color: #ebebeb;
-  margin: 20px 0;
-}
-.MainProductDetails .MainProductInfo .product-details {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 20px;
-}
-.MainProductDetails .MainProductInfo .product-details .row {
-  display: flex;
-  align-items: center;
-}
-.MainProductDetails .MainProductInfo .product-details .row p.title {
-  width: 150px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.MainProductDetails .MainProductInfo .product-details .row .stock {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  user-select: none;
-}
-.MainProductDetails .MainProductInfo .product-details .row .colors {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.MainProductDetails .MainProductInfo .product-details .row .colors button {
-  width: 20px;
-  height: 20px;
   border-radius: 50%;
-  border: none;
-  cursor: pointer;
 }
-.MainProductDetails .MainProductInfo .product-details .row .sizes button {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  margin-right: 10px;
+.ProductDetailsSection .quantity button:disabled {
+  color: #bbbbbb;
+}
+.ProductDetailsSection .quantity span {
+  min-width: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+.ProductDetailsSection .add-to-cart {
+  flex: 1;
+  min-width: 190px;
+  height: 50px;
+  letter-spacing: 0.02em;
+  text-transform: none;
   font-size: 14px;
-  color: #666666;
 }
-.MainProductDetails .MainProductInfo .product-details .row .sizes button:hover,
-.MainProductDetails
-  .MainProductInfo
-  .product-details
-  .row
-  .sizes
-  button.active {
+.ProductDetailsSection .buy .wishlist:not(.pill-btn) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.ProductDetailsSection .wishlist[aria-pressed="true"] svg {
   color: var(--red-color);
 }
-@media (max-width: 992px) {
-  .MainProductDetails {
-    grid-template-columns: 1fr;
-  }
+.ProductDetailsSection button:focus-visible,
+.ProductDetailsSection summary:focus-visible,
+.ProductDetailsSection a:focus-visible {
+  outline: 2px solid var(--red-color);
+  outline-offset: 3px;
+}
+.ProductDetailsSection .warning,
+.ProductDetailsSection .in-cart-note {
+  margin-top: -10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ProductDetailsSection .warning {
+  color: var(--red-color);
+}
+.ProductDetailsSection .in-cart-note {
+  color: var(--gray-color);
+}
+.ProductDetailsSection .in-cart-note a {
+  color: var(--dark-color);
+  font-weight: 600;
+  text-decoration: underline;
+}
 
-  .MainProductDetails {
-    flex-direction: column;
-    align-items: center;
+/* ===== Extra information ===== */
+.ProductDetailsSection .extra {
+  border-top: 1px solid #eeeeee;
+}
+.ProductDetailsSection details {
+  border-bottom: 1px solid #eeeeee;
+}
+.ProductDetailsSection summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.ProductDetailsSection summary::after {
+  content: "+";
+  color: var(--gray-color);
+  font-size: 18px;
+  line-height: 1;
+}
+.ProductDetailsSection details[open] summary::after {
+  content: "−";
+}
+.ProductDetailsSection details dl,
+.ProductDetailsSection details > p {
+  padding-bottom: 16px;
+  color: var(--gray-color);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ProductDetailsSection dl {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 4px;
+}
+.ProductDetailsSection dt {
+  color: var(--dark-color);
+}
+.ProductDetailsSection .shipping {
+  color: var(--gray-color);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.product-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 60vh;
+  padding: 24px;
+  text-align: center;
+}
+
+/* one gentle fade when the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .ProductDetailsSection > * {
+    animation: soft-fade 0.5s ease-out backwards;
   }
-  .MainProductDetails > div {
-    width: 100%;
-  }
-  .MainProductDetails .imagesProductDetails .active-image img {
-    width: 100%;
+  .ProductDetailsSection button {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
   }
 }
-@media (max-width: 576px) {
-  .MainProductDetails .imagesProductDetails {
-    flex-direction: column-reverse;
+@keyframes soft-fade {
+  from {
+    opacity: 0;
   }
-  .MainProductDetails .imagesProductDetails .active-image,
-  .MainProductDetails .imagesProductDetails .collImages {
-    width: 100%;
-  }
+}
 
-  .MainProductDetails .imagesProductDetails .collImages {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    justify-content: space-between;
+@media (max-width: 900px) {
+  .ProductDetailsSection {
+    grid-template-columns: minmax(0, 460px);
+    gap: 28px;
+    padding: 8px 16px 64px;
+  }
+  .ProductDetailsSection .photo {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .ProductDetailsSection .add-to-cart {
+    order: 1;
+    flex-basis: 100%;
   }
 }

@@ -1,72 +1,137 @@
-.OptionShopPage {
-  width: 250px;
+.OptionShopPage .filters-toggle {
+  display: none;
 }
-.OptionShopPage > div > h1 {
-  width: fit-content;
-  font-size: 18px;
-  font-weight: 600;
+.OptionShopPage .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 22px 18px;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  background-color: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(8px);
+}
+.OptionShopPage h2 {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  position: relative;
-  display: inline-block;
-  margin-bottom: 20px;
-  padding-bottom: 8px;
-  position: relative;
 }
-.OptionShopPage > div > h1::after {
-  content: "";
-  width: 50%;
-  height: 2px;
-  background-color: var(--red-color);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
-.OptionShopPage .Accordion {
-  width: 100%;
-  border: none !important;
-  box-shadow: none !important;
-}
-.css-rizt0-MuiTypography-root {
-  font-size: 14px !important ;
-  font-weight: 500;
-  color: #111111;
-  display: block;
-}
-
-.css-yfrx4k-MuiAccordionSummary-content.Mui-expanded {
-  margin: 0 !important;
-}
-.css-1f1pi2l-MuiButtonBase-root-MuiAccordionSummary-root.Mui-expanded {
-  min-height: 0px !important;
-}
-
-.css-1umw9bq-MuiSvgIcon-root {
-  font-size: 16px !important;
-  color: #666666;
-}
-.OptionShopPage .Accordion ul li {
-  line-height: 30px;
-  font-size: 14px;
-  color: #666666;
+.OptionShopPage section button {
+  border: 1px solid #e5e5e5;
+  background-color: var(--white-color);
+  color: var(--dark-color);
+  font-family: inherit;
   cursor: pointer;
 }
-.OptionShopPage .Accordion ul li::before {
-  content: "-";
-  margin-right: 5px;
+.OptionShopPage .categories {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.OptionShopPage .size,
-.OptionShopPage .color {
-  margin-top: 50px;
-}
-
-.OptionShopPage label {
-  cursor: pointer;
-  color: #666666;
-  font-size: 14px;
-  text-transform: uppercase;
+.OptionShopPage .categories button {
   display: flex;
   align-items: center;
-  gap: 5px;
-  line-height: 30px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border-color: transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.OptionShopPage .categories button:hover {
+  background-color: #f4f4f4;
+}
+.OptionShopPage .categories button[aria-pressed="true"] {
+  background-color: var(--dark-color);
+  color: var(--white-color);
+}
+.OptionShopPage .categories span {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.OptionShopPage .sizes,
+.OptionShopPage .colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.OptionShopPage .sizes button {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.OptionShopPage .sizes button:hover {
+  border-color: var(--dark-color);
+}
+.OptionShopPage .sizes button[aria-pressed="true"] {
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
+  color: var(--white-color);
+}
+.OptionShopPage .colors button {
+  width: 30px;
+  height: 30px;
+  border-color: #d5d5d5;
+  border-radius: 50%;
+}
+.OptionShopPage .colors button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--white-color),
+    0 0 0 4px var(--dark-color);
+}
+.OptionShopPage button:focus-visible {
+  outline: 2px solid var(--red-color);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .OptionShopPage section button {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      scale 0.2s;
+  }
+  .OptionShopPage .colors button:hover {
+    scale: 1.15;
+  }
+}
+
+@media (max-width: 992px) {
+  .OptionShopPage .filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--dark-color);
+    border-radius: 999px;
+    background-color: var(--white-color);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .OptionShopPage .filters-toggle span {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background-color: var(--red-color);
+    color: var(--white-color);
+    font-size: 11px;
+  }
+  .OptionShopPage .panel {
+    display: none;
+    margin-top: 12px;
+  }
+  .OptionShopPage .panel.open {
+    display: flex;
+    animation: rise-in 0.3s ease-out;
+  }
 }

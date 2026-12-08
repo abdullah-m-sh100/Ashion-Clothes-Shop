@@ -1,59 +1,41 @@
 .WishlistSection {
-  margin-top: 20px;
+  max-width: 1280px;
+  min-height: 55vh;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
 }
-.WishlistSection .table-dev {
-  overflow-x: auto;
+.WishlistSection .count {
+  margin-bottom: 18px;
+  color: var(--gray-color);
+  font-size: 13px;
+  font-weight: 600;
 }
-.WishlistSection table {
-  width: 100%;
+.WishlistSection .cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
 }
-.WishlistSection table tr {
+.WishlistSection .actions {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  border-bottom: 1px solid #f2f2f2;
+  gap: 12px;
+  margin-top: 48px;
 }
-
-.WishlistSection table thead th {
-  text-align: center;
-  font-size: 18px;
-  text-transform: uppercase;
-  padding: 15px 0;
+@media (max-width: 992px) {
+  .WishlistSection .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-.WishlistSection table thead th.product {
-  text-align: start;
-  flex: 1;
-  min-width: 300px;
-}
-.WishlistSection table thead th:not(.product),
-.WishlistSection table tbody td:not(.wishlist_product__item) {
-  width: 150px;
-}
-.WishlistSection table tbody td.wishlist_product__item {
-  flex: 1;
-  min-width: 300px;
-}
-.WishlistSection .Btns {
-  margin-top: 50px;
-  margin-bottom: 100px;
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  align-self: center;
-}
-.WishlistSection .Btns button {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 15px 30px;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  transition: 0.3s;
-}
-.WishlistSection .Btns button:hover {
-  background-color: var(--red-color);
-  color: white;
+@media (max-width: 768px) {
+  .WishlistSection {
+    padding: 28px 12px 56px;
+  }
+  .WishlistSection .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .WishlistSection .actions {
+    flex-direction: column;
+  }
 }

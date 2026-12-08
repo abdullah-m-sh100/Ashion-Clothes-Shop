@@ -1,0 +1,15 @@
+.Cart .cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+@media (max-width: 992px) {
+  .Cart .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 12px 56px;
+  }
+}

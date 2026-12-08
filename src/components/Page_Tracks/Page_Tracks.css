@@ -1,17 +1,75 @@
 .PageTracks {
-  padding: 30px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
 }
-.PageTracks .container {
+.PageTracks .banner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
+  padding: 40px 16px;
+  border-radius: 24px;
+  background: linear-gradient(110deg, #fbe3d7, #f1e4f8, #def1ea, #fbe3d7);
+  background-size: 300% 100%;
+  text-align: center;
+}
+.PageTracks h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.PageTracks nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 500;
+}
+.PageTracks nav a {
   color: var(--dark-color);
 }
-.PageTracks .container a {
-  font-weight: 500;
-  color: var(--dark-color);
+.PageTracks nav a:hover {
+  color: var(--red-color);
 }
-.PageTracks .container p {
+.PageTracks nav span {
   color: var(--gray-color);
+}
+.PageTracks.compact {
+  padding-bottom: 12px;
+}
+.PageTracks.compact .banner {
+  align-items: flex-start;
+  padding: 8px 0;
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .PageTracks:not(.compact) .banner {
+    animation: banner-flow 14s linear infinite;
+  }
+  .PageTracks h1,
+  .PageTracks:not(.compact) nav {
+    animation: rise-in 0.6s ease-out backwards;
+  }
+  .PageTracks:not(.compact) nav {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes banner-flow {
+  to {
+    background-position: 150% 0;
+  }
+}
+@media (max-width: 768px) {
+  .PageTracks {
+    padding: 12px 12px 0;
+  }
+  .PageTracks .banner {
+    padding: 28px 12px;
+    border-radius: 20px;
+  }
 }

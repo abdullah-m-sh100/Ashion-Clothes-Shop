@@ -1,139 +1,112 @@
 import { Link } from "react-router-dom";
-import "./Register-form.css";
-
 import { useState } from "react";
-// import { useNavigate } from "react-router";
-import { IoIosWarning } from "react-icons/io";
-import { IoClose } from "react-icons/io5";
-import ErrorPage from "../../Pages/errorPage/errorPage";
-import Loading from "../Loading/Loading";
-/*--------------------
-   - Start component -
----------------------*/
-const RegisterForm = () => {
- const user = false;
-  const loading = false;
-  const error = false;
+import { FiArrowRight, FiLock, FiMail, FiUser } from "react-icons/fi";
+import AuthLayout from "../AuthLayout/AuthLayout";
+import AuthField from "../AuthLayout/AuthField";
+import image from "../../assets/blog/blog-6.jpg";
 
-  /*--------------------
-   - Start useStates -
-  ---------------------*/
-  // let navigate = useNavigate();
+const RegisterForm = () => {
   let [formData, setFormData] = useState({
     fullName: "",
-
     email: "",
     password: "",
     confirmPassword: "",
     agree: false,
   });
   let [warning, setWarning] = useState("");
+  let [notice, setNotice] = useState("");
 
-  /*--------------------
-   - Start functions -
-  ---------------------*/
-  console.log(user);
-  const handleRegisterSubmit = (e) => {
-    console.log("Register");
-    
-    console.log(e)
+  const update = (field) => (e) => {
+    const value = field === "agree" ? e.target.checked : e.target.value;
+    setFormData({ ...formData, [field]: value });
+    setWarning("");
+    setNotice("");
   };
 
-  /*--------------------
-   - in loading -
-  ---------------------*/
-  if (loading) {
-    return <Loading />;
-  }
+  const handleRegisterSubmit = (e) => {
+    e.preventDefault();
+    if (formData.password !== formData.confirmPassword) {
+      setWarning("The two passwords do not match.");
+    } else if (!formData.agree) {
+      setWarning("Please accept the Terms & Conditions.");
+    } else {
+      setNotice(
+        "Registration isn’t connected to a server yet, so no account was created.",
+      );
+    }
+  };
 
-  /*--------------------
-   - if user exist -
-  ---------------------*/
-  if (user || error) {
-    return <ErrorPage />;
-  }
-
-  /*--------------------
-   - if user not exist -
-  ---------------------*/
-  if (!user) {
-    return (
-      <div className="RegisterForm">
-        <div className="container-form">
-          <h2>Register</h2>
-          <form action="">
-            <input
-              type="text"
-              placeholder="Full Name"
-              onChange={(e) => {
-                setFormData({ ...formData, fullName: e.target.value });
-              }}
-              value={formData.fullName}
-              required
-            />
-
-            <input
-              type="email"
-              placeholder="Email"
-              onChange={(e) => {
-                setFormData({ ...formData, email: e.target.value });
-              }}
-              value={formData.email}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              onChange={(e) => {
-                setFormData({ ...formData, password: e.target.value });
-              }}
-              value={formData.password}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              onChange={(e) => {
-                setFormData({ ...formData, confirmPassword: e.target.value });
-              }}
-              value={formData.confirmPassword}
-              required
-            />
-            <label className="agree" htmlFor="agree">
-              <input
-                type="checkbox"
-                name="agree"
-                id="agree"
-                onChange={(e) => {
-                  setFormData({ ...formData, agree: e.target.checked });
-                }}
-                checked={formData.agree}
-              />
-              I agree to the Terms & Conditions
-            </label>
-
-            <button type="submit" onClick={(e) => handleRegisterSubmit(e)}>
-              Register
-            </button>
-          </form>
-          {warning && (
-            <p className="warning">
-              <div>
-                <IoIosWarning /> {warning}
-              </div>
-              <span onClick={() => setWarning("")}>
-                <IoClose />
-              </span>
-            </p>
-          )}
-
-          <p>
-            Already have an account? <Link to="/login"> Login here</Link>
+  return (
+    <AuthLayout
+      title="Register"
+      subtitle="Create your account in a minute."
+      image={image}
+      caption="Join the Ashion family"
+    >
+      <form onSubmit={handleRegisterSubmit}>
+        <AuthField
+          label="Full name"
+          icon={<FiUser />}
+          autoComplete="name"
+          required
+          value={formData.fullName}
+          onChange={update("fullName")}
+        />
+        <AuthField
+          label="Email"
+          icon={<FiMail />}
+          type="email"
+          autoComplete="email"
+          required
+          value={formData.email}
+          onChange={update("email")}
+        />
+        <AuthField
+          label="Password"
+          icon={<FiLock />}
+          type="password"
+          autoComplete="new-password"
+          required
+          value={formData.password}
+          onChange={update("password")}
+        />
+        <AuthField
+          label="Confirm password"
+          icon={<FiLock />}
+          type="password"
+          autoComplete="new-password"
+          required
+          value={formData.confirmPassword}
+          onChange={update("confirmPassword")}
+        />
+        <label className="agree">
+          <input
+            type="checkbox"
+            checked={formData.agree}
+            onChange={update("agree")}
+          />
+          I agree to the Terms &amp; Conditions
+        </label>
+        <button type="submit" className="pill-btn">
+          Register
+          <FiArrowRight aria-hidden="true" />
+        </button>
+        {warning && (
+          <p className="error" role="alert">
+            {warning}
           </p>
-        </div>
-      </div>
-    );
-  }
+        )}
+        {notice && (
+          <p className="form-notice" role="status">
+            {notice}
+          </p>
+        )}
+      </form>
+      <p className="switch">
+        Already have an account? <Link to="/login">Login here</Link>
+      </p>
+    </AuthLayout>
+  );
 };
 
 export default RegisterForm;

@@ -1,53 +1,66 @@
 import "./Discount_home.css";
 
 import discount from "../../assets/discount.jpg";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
+import Reveal from "../Reveal/Reveal";
+
+// Edit these two lines for each new offer
+const SALE_TITLE = "Summer 2025";
+const SALE_END = new Date("2026-12-31T23:59:59").getTime();
+
+const timeLeft = () => Math.max(0, SALE_END - Date.now());
+
+const Countdown = () => {
+  const [remaining, setRemaining] = useState(timeLeft);
+
+  useEffect(() => {
+    const timer = setInterval(() => setRemaining(timeLeft()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  if (remaining === 0) return <p className="ended">This offer has ended</p>;
+
+  const seconds = Math.floor(remaining / 1000);
+  const units = [
+    ["Days", Math.floor(seconds / 86400)],
+    ["Hours", Math.floor(seconds / 3600) % 24],
+    ["Min", Math.floor(seconds / 60) % 60],
+    ["Sec", seconds % 60],
+  ];
+
+  return (
+    <div className="timer" role="timer" aria-label="Time left in the sale">
+      {units.map(([label, value]) => (
+        <div key={label}>
+          <strong>{String(value).padStart(2, "0")}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const DiscountHome = () => {
   return (
-    <div className="DiscountHome">
-      <div className="container">
-        <div className="row">
-          <div className="coll-1">
-            <img src={discount} alt="" />
-          </div>
-          <div className="coll-2">
-            <div className="discount-texts">
-              <div className="group-1">
-                <p>Discount</p>
-                <h1>Summer 2025</h1>
-                <p>
-                  Sale <span> 50%</span>
-                </p>
-              </div>
-            </div>
-            <div className="group-2">
-              <div className="timer">
-                <div className="day">
-                  30
-                  <span>Day</span>
-                </div>
-                <div className="hour">
-                  24
-                  <span>Hour</span>
-                </div>
-                <div className="min">
-                  60
-                  <span>Min</span>
-                </div>
-                <div className="sec">
-                  59
-                  <span>Sec</span>
-                </div>
-              </div>
-              <NavLink className="nav-link" to="/shop">
-                <button className="main-button">Shop now</button>
-              </NavLink>
-            </div>
-          </div>
+    <Reveal as="section" className="DiscountHome">
+      <div className="card">
+        <img src={discount} alt="" loading="lazy" />
+        <div className="content">
+          <p className="eyebrow">Discount</p>
+          <h2>{SALE_TITLE}</h2>
+          <p className="sale">
+            Sale <span>50%</span>
+          </p>
+          <Countdown />
+          <Link className="pill-btn shop-link" to="/shop">
+            Shop now
+            <FiArrowRight aria-hidden="true" />
+          </Link>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 };
 
