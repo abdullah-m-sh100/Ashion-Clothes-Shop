@@ -1,5 +1,5 @@
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
-import CartItemProduct from "../cart-item-Product/Cart-item-Product";
+import CartItemProduct from "../Cart-item-Product/Cart-item-Product";
 import "./Cart-row-Product.css";
 import { CgClose } from "react-icons/cg";
 
