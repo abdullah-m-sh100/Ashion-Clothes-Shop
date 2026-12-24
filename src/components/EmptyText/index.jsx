@@ -1,15 +1,28 @@
 import { Link } from "react-router-dom";
 import "./style.css";
 
-export default function EmptyText({ pageName }) {
+// A page or list with nothing to show: says why, and offers the next step
+export default function EmptyText({
+  icon,
+  title,
+  text,
+  linkTo = "/shop",
+  linkLabel = "Browse the shop",
+  as = "h2",
+}) {
+  const Heading = as;
   return (
     <div className="EmptyText">
-      <div>
-        <h1>{pageName} is empty</h1>
-        <Link to="/shop">
-          <p>pleas add products</p>
-        </Link>
-      </div>
+      {icon && (
+        <span className="icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      <Heading>{title}</Heading>
+      <p>{text}</p>
+      <Link className="pill-btn" to={linkTo}>
+        {linkLabel}
+      </Link>
     </div>
   );
 }

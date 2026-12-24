@@ -1,40 +1,54 @@
 .Advertising {
-  min-height: 60vh;
-  background-image: url(../../assets/banner/banner-1.jpg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+/* The box keeps the photo's own ratio, so neither side gets cropped */
+.Advertising .banner {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1920 / 500;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: #f4f4f4; /* the photo's own backdrop */
+}
+.Advertising .banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .Advertising .Advertising-texts {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
   text-align: center;
 }
 .Advertising .Advertising-texts p {
   color: var(--red-color);
-  text-transform: uppercase;
-  font-size: 20px;
+  font-size: 14px;
+  font-weight: 600;
 }
-.Advertising .Advertising-texts h1 {
-  font-weight: 100;
+.Advertising .Advertising-texts h2 {
+  margin: 2px 0 14px;
   font-family: var(--cookie-font);
-  font-size: 80px;
+  font-size: clamp(42px, 4.6vw, 60px);
+  font-weight: 400;
 }
-.Advertising .Advertising-texts .main-button {
-  font-size: 16px;
-}
-
-@media (max-width: 576px) {
-  .Advertising .Advertising-texts p {
-    font-size: 16px;
+/* Narrow screens: text on top, the bag side of the photo underneath */
+@media (max-width: 992px) {
+  .Advertising .banner {
+    flex-direction: column;
+    aspect-ratio: auto;
   }
-  .Advertising .Advertising-texts h1 {
-    font-size: 50px;
+  .Advertising .banner img {
+    position: static;
+    order: 1;
+    height: 230px;
+    object-position: right bottom;
   }
-  .Advertising .Advertising-texts .main-button {
-    font-size: 13px;
+  .Advertising .Advertising-texts {
+    padding: 36px 16px 20px;
   }
 }

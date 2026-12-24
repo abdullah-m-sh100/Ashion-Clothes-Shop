@@ -1,17 +1,51 @@
 .PageTracks {
-  padding: 30px 0;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 16px var(--gutter) 0;
 }
-.PageTracks .container {
+.PageTracks .banner {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 32px 36px;
+  border-radius: var(--radius-lg);
+  background-color: var(--blush-color);
+}
+.PageTracks h1 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.PageTracks nav {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 500;
+}
+.PageTracks nav a {
   color: var(--dark-color);
 }
-.PageTracks .container a {
-  font-weight: 500;
-  color: var(--dark-color);
+.PageTracks nav a:hover {
+  color: var(--red-color);
 }
-.PageTracks .container p {
+.PageTracks nav span {
   color: var(--gray-color);
+}
+/* as wide as the product below it */
+.PageTracks.compact {
+  max-width: 972px;
+}
+.PageTracks.compact .banner {
+  padding: 8px 0 20px;
+  background: none;
+}
+@media (max-width: 768px) {
+  .PageTracks .banner {
+    padding: 24px 20px;
+  }
+  .PageTracks.compact .banner {
+    padding: 0 0 12px;
+  }
 }

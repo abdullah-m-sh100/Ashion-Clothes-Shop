@@ -1,17 +1,25 @@
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import "./Advertising.css";
+import Picture from "../Picture/Picture";
+import Reveal from "../Reveal/Reveal";
+import bannerImg from "../../assets/banner/banner-1.jpg?banner";
 
 const Advertising = () => {
   return (
-    <div className="Advertising">
-      <div className="Advertising-texts">
-        <p>The Chloe Collection</p>
-        <h1>The Project Jacket</h1>
-        <NavLink className="nav-link" to="/shop">
-          <button className="main-button">Shop now</button>
-        </NavLink>
+    <Reveal as="section" className="Advertising">
+      <div className="banner">
+        <Picture image={bannerImg} sizes="(max-width: 992px) 900px, 1232px" />
+        <div className="Advertising-texts">
+          <p>The Chloe Collection</p>
+          <h2>The Project Jacket</h2>
+          <Link className="pill-btn" to="/shop">
+            Shop now
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-    </div>
+    </Reveal>
   );
 };
 

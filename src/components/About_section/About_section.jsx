@@ -1,11 +1,40 @@
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { FiAward, FiHeart, FiRefreshCw, FiUsers } from "react-icons/fi";
+import Reveal from "../Reveal/Reveal";
+import Picture from "../Picture/Picture";
+import whiteLookImg from "../../assets/blog/blog-1.jpg?photo";
+import redLookImg from "../../assets/blog/blog-6.jpg?photo";
+import storyImg from "../../assets/blog/details/blog-details.jpg?photo";
 import "./About_section.css";
+
+const VALUES = [
+  {
+    title: "Quality",
+    text: "We source materials from trusted suppliers to ensure durability and comfort.",
+    icon: <FiAward />,
+  },
+  {
+    title: "Sustainability",
+    text: "Committed to eco-friendly practices, we strive to reduce our environmental footprint.",
+    icon: <FiRefreshCw />,
+  },
+  {
+    title: "Inclusivity",
+    text: "Our collections cater to diverse tastes, sizes, and styles.",
+    icon: <FiUsers />,
+  },
+  {
+    title: "Customer satisfaction",
+    text: "Your happiness is our priority, with seamless shopping and support.",
+    icon: <FiHeart />,
+  },
+];
 
 const AboutSection = () => {
   return (
     <div className="AboutSection">
-      <div className="container">
-        <div className="text-1">
+      <section className="split">
+        <div>
           <h2>About Ashion</h2>
           <p>
             Welcome to Ashion, your one-stop destination for fashion that blends
@@ -16,61 +45,68 @@ const AboutSection = () => {
           </p>
           <p>
             Our mission is to empower everyone to express their unique style
-            through high-quality products that don't break the bank. At Ashion,
-            we believe fashion is more than just clothing—it's a way to
-            celebrate individuality and confidence.
+            through high-quality products that don&apos;t break the bank. At
+            Ashion, we believe fashion is more than just clothing: it&apos;s a
+            way to celebrate individuality and confidence.
           </p>
         </div>
-        <div className="text-2 row">
-          <div className="col-1">
-            <h3>Our Values</h3>
-            <ul>
-              <li>
-                <span>Quality:</span> We source materials from trusted suppliers
-                to ensure durability and comfort.
-              </li>
-              <li>
-                <span>Sustainability:</span> Committed to eco-friendly
-                practices, we strive to reduce our environmental footprint.
-              </li>
-              <li>
-                <span> Inclusivity:</span>
-                Our collections cater to diverse tastes, sizes, and styles.
-              </li>
-              <li>
-                <span>Customer Satisfaction:</span>
-                Your happiness is our priority, with seamless shopping and
-                support.
-              </li>
-            </ul>
-          </div>
-          <div className="col-2">
-            <h3>Our Story</h3>
-            <p>
-              Since our inception in 2020, Ashion has grown from a small
-              boutique to a global online retailer. Inspired by the vibrant
-              fashion scenes of major cities, our team of designers and curators
-              work tirelessly to bring you collections that are both timeless
-              and on-trend.
-            </p>
-            <p>
-              Join us on this journey to redefine fashion, one outfit at a time.
-            </p>
-          </div>
+        <div className="collage">
+          <Picture
+            image={whiteLookImg}
+            sizes="(max-width: 992px) 50vw, 290px"
+            eager
+          />
+          <Picture
+            image={redLookImg}
+            sizes="(max-width: 992px) 50vw, 290px"
+            eager
+          />
         </div>
-        <div className="text-3">
-          <span>Why Shop with Us?</span>
+      </section>
+
+      <section>
+        <h2>Our values</h2>
+        <ul className="values">
+          {VALUES.map(({ title, text, icon }) => (
+            <li key={title}>
+              <span className="icon" aria-hidden="true">
+                {icon}
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="split">
+        <div className="story-image">
+          <Picture image={storyImg} sizes="(max-width: 992px) 100vw, 592px" />
+        </div>
+        <div>
+          <p className="eyebrow">Since 2020</p>
+          <h2>Our story</h2>
           <p>
-            At Ashion, we offer free shipping on orders over $50, hassle-free
-            returns, and 24/7 customer support. Explore our collections today
-            and discover why thousands of customers trust us for their fashion
-            needs.
+            Since our inception in 2020, Ashion has grown from a small boutique
+            to a global online retailer. Inspired by the vibrant fashion scenes
+            of major cities, our team of designers and curators work tirelessly
+            to bring you collections that are both timeless and on-trend.
           </p>
-          <NavLink className="nav-link" to="/shop">
-            <button>Shop Now</button>
-          </NavLink>
+          <p>Join us on this journey to redefine fashion, one outfit at a time.</p>
         </div>
-      </div>
+      </section>
+
+      <Reveal as="section" className="why">
+        <h2>Why shop with us?</h2>
+        <p>
+          At Ashion, we offer free shipping on orders over $99, hassle-free
+          returns, and 24/7 customer support. Explore our collections today and
+          discover why thousands of customers trust us for their fashion needs.
+        </p>
+        <Link className="pill-btn light" to="/shop">
+          Shop now
+        </Link>
+      </Reveal>
     </div>
   );
 };

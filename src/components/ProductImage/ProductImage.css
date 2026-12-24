@@ -1,0 +1,30 @@
+.ProductImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--photo-color);
+}
+.ProductImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* the blurred preview sits exactly where the photo will appear */
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.ProductImage.is-small {
+  background-color: #eae7e1;
+}
+/* the soft edges blend the photo's own backdrop into the card */
+.ProductImage.is-small img {
+  width: 72%;
+  height: auto;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14% 86%, transparent),
+    linear-gradient(transparent, #000 14% 86%, transparent);
+  mask-composite: intersect;
+}

@@ -1,13 +1,22 @@
+import { FiEdit3 } from "react-icons/fi";
 import Navbar from "../../components/Navbar/Navbar";
-import { Helmet } from "react-helmet-async";
+import PageTracks from "../../components/Page_Tracks/Page_Tracks";
+import EmptyText from "../../components/EmptyText";
+import Footer from "../../components/Footer/Footer";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const Blog = () => {
+  usePageTitle("Ashion - Blog");
   return (
     <div className="Blog">
-      <Helmet>
-        <title>Ashion - Blog</title>
-      </Helmet>
       <Navbar />
+      <PageTracks namePage="Blog" />
+      <EmptyText
+        icon={<FiEdit3 />}
+        title="No posts yet"
+        text="Style notes and news will appear here."
+      />
+      <Footer />
     </div>
   );
 };

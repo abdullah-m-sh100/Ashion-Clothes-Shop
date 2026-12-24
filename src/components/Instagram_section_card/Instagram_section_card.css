@@ -1,32 +1,34 @@
 .InstagramSectionCard {
   position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--photo-color);
 }
 .InstagramSectionCard img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 .InstagramSectionCard .InstagramSectionCard-text {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: rgba(255, 255, 255, 0.9);
+  background-color: rgb(17 17 17 / 0.45);
+  color: var(--white-color);
+  font-size: 32px;
   opacity: 0;
-  transition: 0.4s;
 }
-.InstagramSectionCard:hover .InstagramSectionCard-text {
+.InstagramSectionCard:hover .InstagramSectionCard-text,
+.InstagramSectionCard:focus-visible .InstagramSectionCard-text {
   opacity: 1;
 }
-.InstagramSectionCard .InstagramSectionCard-text span {
-  font-size: 40px;
-  color: var(--dark-color);
-}
-.InstagramSectionCard .InstagramSectionCard-text a {
-  color: var(--dark-color);
+@media (prefers-reduced-motion: no-preference) {
+  .InstagramSectionCard .InstagramSectionCard-text {
+    transition: opacity 0.2s;
+  }
 }

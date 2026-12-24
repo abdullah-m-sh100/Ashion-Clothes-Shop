@@ -1,17 +1,16 @@
 import "./Instagram_section_card.css";
 import { FaInstagram } from "react-icons/fa";
+import Picture from "../Picture/Picture";
 
-const   InstagramSectionCard = ({ image }) => {
+const InstagramSectionCard = ({ image }) => {
   return (
-    <div className="InstagramSectionCard">
-      <img src={image} alt="" />
-      <div className="InstagramSectionCard-text">
-        <span>
-          <FaInstagram />
-        </span>
-        <a href="">@ashion_shop</a>
-      </div>
-    </div>
+    // TODO: replace "#" with the post's Instagram address
+    <a className="InstagramSectionCard" href="#" aria-label="Instagram post">
+      <Picture image={image} sizes="(max-width: 992px) 33vw, 195px" />
+      <span className="InstagramSectionCard-text">
+        <FaInstagram />
+      </span>
+    </a>
   );
 };
 

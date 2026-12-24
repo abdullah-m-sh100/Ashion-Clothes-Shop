@@ -1,12 +1,13 @@
 import Footer from "../../components/Footer/Footer";
 import ForgotPassForm from "../../components/ForgotPassForm/ForgotPassForm";
 import Navbar from "../../components/Navbar/Navbar";
-import PageTracks from "../../components/Page_Tracks/Page_Tracks";
+import { usePageTitle } from "../../hooks/usePageTitle";
+
 const ForgotPassword = () => {
+  usePageTitle("Ashion - Forgot Password");
   return (
     <div className="ForgotPassword">
       <Navbar />
-      <PageTracks namePage="Forgot Password" />
       <ForgotPassForm />
       <Footer />
     </div>

@@ -1,59 +1,45 @@
 import "./Wishlist-section.css";
-import WishlistRowProduct from "../Wishlist-row-product/Wishlist-row-product";
 
-import { LuClipboardList } from "react-icons/lu";
-import { RiDeleteBin6Line } from "react-icons/ri";
+import { FiArrowLeft, FiHeart, FiTrash2 } from "react-icons/fi";
 import { useWishlistContext } from "../../Contexts/wishlistContext/useWishlistContext";
 import EmptyText from "../EmptyText";
+import ProductCard from "../product_card/product_card";
 import { Link } from "react-router-dom";
 
 const WishlistSection = () => {
   let { wishlistItems, clearWishlist } = useWishlistContext();
+
+  if (wishlistItems.length === 0)
+    return (
+      <EmptyText
+        icon={<FiHeart />}
+        title="No saved items yet"
+        text="Tap the heart on any product to keep it here for later."
+      />
+    );
+
   return (
     <div className="WishlistSection">
-      <div className="container">
-        <div className="table-dev">
-          <table>
-            <thead>
-              <tr>
-                <th className="product">Product</th>
-                <th className="price">Price</th>
-                <th className="add">Add to Cart</th>
-                <th className="delete"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {wishlistItems.map((item, index) => (
-                <WishlistRowProduct key={index} item={item} />
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <p className="count">
+        {wishlistItems.length}{" "}
+        {wishlistItems.length === 1 ? "saved item" : "saved items"}
+      </p>
 
-        {wishlistItems.length > 0 ? (
-          <>
-            <div className="Btns">
-              <Link to="/shop">
-                <button className="btn-continue">
-                  <span>
-                    <LuClipboardList />
-                  </span>{" "}
-                  Continue Shopping
-                </button>
-              </Link>
-              <button className="btn-clear" onClick={clearWishlist}>
-                <span>
-                  <RiDeleteBin6Line />
-                </span>
-                Clear Wishlist
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <EmptyText pageName="Wishlist" />
-          </>
-        )}
+      <div className="cards">
+        {wishlistItems.map((item) => (
+          <ProductCard key={item.id} product={item} />
+        ))}
+      </div>
+
+      <div className="actions">
+        <Link className="pill-btn outline" to="/shop">
+          <FiArrowLeft aria-hidden="true" />
+          Continue shopping
+        </Link>
+        <button type="button" className="pill-btn outline" onClick={clearWishlist}>
+          <FiTrash2 aria-hidden="true" />
+          Clear wishlist
+        </button>
       </div>
     </div>
   );

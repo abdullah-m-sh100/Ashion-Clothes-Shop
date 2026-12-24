@@ -1,20 +1,34 @@
 .EmptyText {
-  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52vh;
+  padding: 56px var(--gutter);
+  text-align: center;
+}
+.EmptyText .icon {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: var(--red-tint);
+  color: var(--red-color);
+  font-size: 32px;
 }
-.EmptyText div {
-  text-align: center;
-}
-.EmptyText h1 {
-  font-weight: 400;
-  margin-bottom: 10px;
+.EmptyText h1,
+.EmptyText h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 .EmptyText p {
-  color: black;
-  transition: 0.3s;
-}
-.EmptyText p:hover{
-    color: var(--red-color);
+  max-width: 420px;
+  margin-bottom: 12px;
+  color: var(--gray-color);
+  font-size: 15px;
 }

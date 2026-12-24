@@ -1,41 +1,104 @@
-.item-row {
-  user-select: none;
-  padding: 15px 0;
-  border-bottom: 1px solid #f2f2f2;
+.CartRow {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto 100px 44px;
+  grid-template-areas: "thumb info quantity total remove";
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
 }
-.item-row .cart_price {
-  text-align: center;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--red-color);
+.CartRow .thumb {
+  grid-area: thumb;
 }
-.item-row .cart_quantity div {
+.CartRow .ProductImage {
+  border-radius: var(--radius-sm);
+}
+.CartRow .info {
+  grid-area: info;
+  min-width: 0;
+}
+.CartRow .info a {
+  color: var(--dark-color);
+  font-weight: 600;
+}
+.CartRow .info a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.CartRow .info p {
+  margin-top: 4px;
+  color: var(--gray-color);
+  font-size: 14px;
+}
+.CartRow .quantity {
+  grid-area: quantity;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  width: fit-content;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
 }
-.item-row .cart_quantity div span:not(:nth-of-type(2)) {
-  padding: 10px;
-  cursor: pointer;
-}
-.item-row .cart_total {
+.CartRow .quantity span {
+  display: inline-block;
+  min-width: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--red-color);
 }
-.item-row .cart_delete span {
+.CartRow button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: auto;
+  width: 44px;
+  height: 44px;
+  border: none;
   border-radius: 50%;
-  background-color: #eee;
+  background-color: var(--white-color);
+  color: var(--dark-color);
   cursor: pointer;
-  transition: 0.3s;
 }
-.item-row .cart_delete span:hover {
-  background-color: #ddd;
+.CartRow button:hover:not(:disabled) {
+  background-color: var(--surface-color);
+}
+.CartRow button:disabled {
+  color: #bbbbbb;
+  cursor: not-allowed;
+}
+.CartRow .total {
+  grid-area: total;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.CartRow .remove {
+  grid-area: remove;
+  color: var(--gray-color);
+  font-size: 18px;
+}
+.CartRow .remove:hover:not(:disabled) {
+  background-color: var(--red-tint);
+  color: var(--red-color);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .CartRow button {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .CartRow .quantity span {
+    animation: pop 0.25s ease-out;
+  }
+}
+@keyframes pop {
+  40% {
+    scale: 1.2;
+  }
+}
+@media (max-width: 640px) {
+  .CartRow {
+    grid-template-columns: 84px minmax(0, 1fr) auto 44px;
+    grid-template-areas:
+      "thumb info info remove"
+      "thumb quantity total total";
+    gap: 10px 14px;
+  }
 }

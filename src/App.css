@@ -1,26 +1,81 @@
-@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Cookie&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-@import "leaflet/dist/leaflet.css";
+/* ===== Fonts (served from our own site, latin only) ===== */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Cookie";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/cookie/files/cookie-latin-400-normal.woff2")
+    format("woff2");
+}
+/* Arial stretched to Montserrat's size, so text does not jump when it loads */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  size-adjust: 112.83%;
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+}
+
 :root {
+  /* Brand */
   --dark-color: #111111;
   --red-color: #ca1515;
+  --gold-color: #d29a2c; /* the sparkle in the logo */
   --white-color: #ffffff;
-  --gray-color: #666666;
 
-  --montserrat-font: "Montserrat", sans-serif;
-  --comic-font: "Comic Neue", cursive;
+  /* Quiet tones */
+  --gray-color: #5f5f5f;
+  --line-color: #e8e6e4;
+  --surface-color: #f7f6f5;
+  --photo-color: #ebebeb; /* the backdrop of the catalog photos */
+  --blush-color: #fbe3d7; /* the backdrop of the hero photo */
+  --red-tint: #fbeaea;
+
+  /* Layout */
+  --page-width: 1280px;
+  --gutter: 24px;
+  --section-space: clamp(56px, 7vw, 96px);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --montserrat-font: "Montserrat", "Montserrat Fallback", sans-serif;
   --cookie-font: "Cookie", cursive;
 }
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
-}
 body {
-  font-family: var(--montserrat-font);
+  background-color: var(--white-color);
   color: var(--dark-color);
+  font-family: var(--montserrat-font);
+  line-height: 1.5;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 ul {
   list-style: none;
@@ -28,61 +83,90 @@ ul {
 a {
   text-decoration: none;
 }
-
-/* ==========================
-====*** Container Size ***====
-=============================*/
-.container {
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 15px;
+/* <picture> only picks the file; the <img> inside it is what gets laid out */
+picture {
+  display: contents;
 }
-
-@media (min-width: 576px) {
-  .container {
-    max-width: 540px;
-    padding: 0 20px;
+/* otherwise each one takes a cell of its own in a grid or flex parent */
+picture > source {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid var(--red-color);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@media (min-width: 768px) {
-  .container {
-    max-width: 720px;
-  }
+/* ===== Script accent above a heading ===== */
+.eyebrow {
+  color: var(--red-color);
+  font-family: var(--cookie-font);
+  font-size: 28px;
+  line-height: 1.2;
 }
 
-@media (min-width: 992px) {
-  .container {
-    max-width: 960px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .container {
-    max-width: 1140px;
-  }
-}
-
-/* ==========================
-====*** Main button ***====
-=============================*/
-
-.main-button {
-  background-color: transparent;
-  text-transform: uppercase;
-  border: none;
-  margin-top: 20px;
-  font-weight: bold;
-  padding-bottom: 5px;
-  position: relative;
+/* ===== Pill buttons ===== */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border: 1px solid var(--dark-color);
+  border-radius: 999px;
+  background-color: var(--dark-color);
+  color: var(--white-color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
-.main-button::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  height: 2px;
-  width: 100%;
+.pill-btn:hover {
+  border-color: var(--red-color);
   background-color: var(--red-color);
-  transition: 0.3s;
+}
+.pill-btn.outline {
+  border-color: #cfcbc8;
+  background-color: var(--white-color);
+  color: var(--dark-color);
+}
+.pill-btn.outline:hover {
+  border-color: var(--dark-color);
+}
+/* for dark panels */
+.pill-btn.light {
+  border-color: var(--white-color);
+  background-color: var(--white-color);
+  color: var(--dark-color);
+}
+.pill-btn.light:hover {
+  border-color: var(--red-color);
+  background-color: var(--red-color);
+  color: var(--white-color);
+}
+.form-notice {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: #fff6e0;
+  color: #6b4b00;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pill-btn {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }

@@ -1,7 +1,8 @@
 import "./Profile-section.css";
-import ErrorPage from "../../Pages/errorPage/errorPage";
+import EmptyText from "../EmptyText";
 import Loading from "../Loading/Loading";
 
+import { FiUser } from "react-icons/fi";
 import { FaUser } from "react-icons/fa";
 import { IoIosCart } from "react-icons/io";
 import { IoMdLock } from "react-icons/io";
@@ -9,10 +10,8 @@ import PersonalInformation from "../personal-information/personal-information";
 import { useState } from "react";
 import ChangePassword from "../Phange-password/Phange-password";
 import { IoLogOut } from "react-icons/io5";
-import { useNavigate } from "react-router-dom";
 
 const ProfileSection = () => {
-  let navigate = useNavigate();
   const user = false;
   const loading = false;
   const error = false;
@@ -90,7 +89,15 @@ const ProfileSection = () => {
   - if user not exist -
   ---------------------*/
   if (!user || error) {
-    return <ErrorPage />;
+    return (
+      <EmptyText
+        icon={<FiUser />}
+        title="You’re not signed in"
+        text="Sign in to see your details and orders."
+        linkTo="/login"
+        linkLabel="Go to login"
+      />
+    );
   }
 };
 

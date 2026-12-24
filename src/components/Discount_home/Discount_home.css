@@ -1,119 +1,85 @@
 .DiscountHome {
-  padding: 30px 0;
-  position: relative;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--section-space);
 }
-.DiscountHome .container .row {
-  display: flex;
+.DiscountHome .card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--dark-color);
+}
+.DiscountHome .card img {
   width: 100%;
-  height: 390px;
+  height: 100%;
+  /* the photo must not make the card taller than its content */
+  min-height: 0;
+  contain: size;
+  object-fit: cover;
+  background-color: #e0a09b; /* the pink wall, until the photo loads */
 }
-.DiscountHome .container .row > div {
-  width: 50%;
-  /* height: 390px; */
-  margin: 0 !important;
-}
-.DiscountHome .container .row .coll-1 img {
-  width: 100%;
-}
-.DiscountHome .container .row .coll-2 {
-  flex: 1;
-  padding: 50px;
-  background-color: #f4f4f4;
+.DiscountHome .content {
   display: flex;
-  align-items: center;
   flex-direction: column;
-}
-.DiscountHome .container .row .coll-2 .discount-texts {
-  background-color: white;
-  height: 183px;
-  width: 183px;
-  border-radius: 50%;
-  position: relative;
-}
-.DiscountHome .container .row .coll-2 .discount-texts .group-1 {
-  position: absolute;
-  width: 300px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  color: var(--white-color);
   text-align: center;
 }
-.DiscountHome .container .row .coll-2 .discount-texts .group-1 p:first-of-type {
-  text-transform: uppercase;
-  font-size: 15.2px;
+.DiscountHome h2 {
+  font-family: var(--cookie-font);
+  font-size: clamp(46px, 5vw, 64px);
+  font-weight: 400;
 }
-.DiscountHome .container .row .coll-2 .discount-texts .group-1 h1 {
-  font-size: 40px;
-  font-family: var(--comic-font);
-  color: var(--red-color);
-  line-height: normal;
+.DiscountHome .sale {
+  font-size: 22px;
+  font-weight: 600;
 }
-
-.DiscountHome .container .row .coll-2 .discount-texts .group-1 p:last-of-type {
-  margin-top: 10px;
-  text-transform: uppercase;
-  font-size: 16.8px;
+.DiscountHome .sale span {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 12px;
+  border-radius: 999px;
+  background-color: var(--red-color);
 }
-.DiscountHome
-  .container
-  .row
-  .coll-2
-  .discount-texts
-  .group-1
-  p:last-of-type
-  span {
-  color: var(--red-color);
-  font-weight: bold;
-  font-size: 18px;
+.DiscountHome .timer {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  justify-content: center;
+  margin-top: 28px;
 }
-.DiscountHome .container .row .coll-2 .group-2 {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
+.DiscountHome .timer strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.DiscountHome .timer span {
+  color: #bdbdbd;
+  font-size: 13px;
+}
+.DiscountHome .ended {
+  margin-top: 28px;
+  color: #bdbdbd;
+}
+.DiscountHome .shop-link {
   margin-top: 30px;
 }
-.DiscountHome .container .row .coll-2 .group-2 .timer {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.DiscountHome .container .row .coll-2 .group-2 .timer > div {
-  font-size: 30px;
-  font-weight: bold;
-}
-.DiscountHome .container .row .coll-2 .group-2 .timer > div span {
-  font-size: 14px;
-  font-weight: normal;
-  margin-left: 2px;
-}
 
-.DiscountHome .container .row .coll-2 .group-2 .main-button {
-  font-size: 16px;
-}
 @media (max-width: 992px) {
-  .DiscountHome .container .row {
-    flex-direction: column;
-    height: 100%;
+  .DiscountHome .card {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .DiscountHome .container .row div {
-    width: 100%;
-    margin: 0 !important;
+  .DiscountHome .card img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    contain: none;
   }
-  .DiscountHome .container .row .coll-2 {
-    padding: 30px;
+  .DiscountHome .content {
+    padding: 32px 14px 36px;
   }
-  .DiscountHome .container .row .coll-2 .group-2 .timer {
-    gap: 2px;
-  }
-  .DiscountHome .container .row .coll-2 .group-2 .timer > div {
-    font-size: 20px;
-  }
-  .DiscountHome .container .row .coll-2 .group-2 .timer > div span {
-    font-size: 12px;
-  }
-}
-@media (max-width: 576px) {
-.DiscountHome .container .row .coll-2 .discount-texts .group-1 h1 {
-  font-size: 20px;
-}
 }

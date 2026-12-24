@@ -1,62 +1,59 @@
 import "./Shop_section.css";
 import ShopProducts from "../Shop_products/Shop_products";
 import OptionShopPage from "../Option-Shop-page/Option-Shop-page";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { data } from "../../mock/data";
 import ShopPagination from "../ShopPagination";
+import { filterProducts, NO_FILTERS } from "./shopFilters";
 
-const ShopSection = () => {
+const PER_PAGE = 9;
+
+const ShopSection = ({ initialCategory = "all" }) => {
+  const [filters, setFilters] = useState({
+    ...NO_FILTERS,
+    category: initialCategory,
+  });
   const [currentPage, setCurrentPage] = useState(1);
-  const [productsPerPage] = useState(8);
-  const [category, setCategory] = useState("all");
+  const topRef = useRef(null);
 
-  const filteredData =
-    category === "all"
-      ? data
-      : data.filter((item) => {
-          const itemCat = item.categories;
+  const filtered = filterProducts(data, filters);
+  const totalPages = Math.ceil(filtered.length / PER_PAGE);
+  const first = (currentPage - 1) * PER_PAGE;
+  const currentProducts = filtered.slice(first, first + PER_PAGE);
 
-          if (Array.isArray(itemCat)) {
-            return itemCat.some(
-              (c) => c.toLowerCase() === category.toLowerCase(),
-            );
-          }
-
-          return itemCat?.toLowerCase() === category.toLowerCase();
-        });
-
-  const indexOfLastProduct = currentPage * productsPerPage;
-  const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
-
-  const currentProducts = filteredData.slice(
-    indexOfFirstProduct,
-    indexOfLastProduct,
-  );
-  const totalPages = Math.ceil(filteredData.length / productsPerPage);
-
-  let handelSetCategory = (cate) => {
-    const validCategory = cate ? cate : "all";
-    setCategory(validCategory);
+  const changeFilters = (next) => {
+    setFilters(next);
     setCurrentPage(1);
   };
+
+  const changePage = (page) => {
+    setCurrentPage(page);
+    topRef.current.scrollIntoView();
+  };
+
   return (
-    <div className="ShopSection">
-      <div className="container">
-        <div className="row">
-          {/* Pass the function here */}
-          <OptionShopPage handelSetCategory={handelSetCategory} />
+    <div className="ShopSection" ref={topRef}>
+      <OptionShopPage filters={filters} onChange={changeFilters} />
 
-          <div className="column">
-            {/* Pass the array here */}
-            <ShopProducts currentProducts={currentProducts} />
+      <div className="column">
+        <p className="result-count" aria-live="polite">
+          {filtered.length === 0
+            ? "No products"
+            : `Showing ${first + 1}–${first + currentProducts.length} of ${filtered.length} products`}
+        </p>
 
-            <ShopPagination
-              setCurrentPage={setCurrentPage}
-              currentPage={currentPage}
-              totalPages={totalPages}
-            />
-          </div>
-        </div>
+        <ShopProducts
+          currentProducts={currentProducts}
+          onReset={() => changeFilters(NO_FILTERS)}
+        />
+
+        {totalPages > 1 && (
+          <ShopPagination
+            setCurrentPage={changePage}
+            currentPage={currentPage}
+            totalPages={totalPages}
+          />
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,4 @@
+/* sideways reveals must not widen the page; "clip" keeps the navbar sticky */
+.Home {
+  overflow-x: clip;
+}

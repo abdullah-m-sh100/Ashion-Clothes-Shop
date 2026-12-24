@@ -1,16 +1,16 @@
+.InstagramSection {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--section-space);
+}
 .InstagramSection .all_card {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
 }
 @media (max-width: 992px) {
   .InstagramSection .all_card {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (max-width: 576px) {
-  .InstagramSection .all_card {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 }

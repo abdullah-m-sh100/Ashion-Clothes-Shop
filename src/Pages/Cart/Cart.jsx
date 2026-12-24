@@ -4,26 +4,32 @@ import CartSection from "../../components/Cart-section/Cart-section";
 import Footer from "../../components/Footer/Footer";
 import CartFinally from "../../components/Cart-finally/Cart-finally";
 import InstagramSection from "../../components/Instagram_section/Instagram_section";
-import { Helmet } from "react-helmet-async";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 import EmptyText from "../../components/EmptyText";
+import { FiShoppingBag } from "react-icons/fi";
+import "./Cart.css";
 
 const Cart = () => {
+  usePageTitle("Ashion - Cart");
   let { cartItems } = useCartContext();
   return (
     <div className="Cart">
-      <Helmet>
-        <title>Ashion - Cart</title>
-      </Helmet>
       <Navbar />
       <PageTracks namePage="Shopping cart" />
 
-      <CartSection />
-      {cartItems <= 0 ? (
-        <EmptyText pageName="Cart" />
+      {cartItems.length === 0 ? (
+        <EmptyText
+          icon={<FiShoppingBag />}
+          title="Your cart is empty"
+          text="Add something you like and it will wait for you here."
+        />
       ) : (
         <>
-          <CartFinally />
+          <div className="cart-layout">
+            <CartSection />
+            <CartFinally />
+          </div>
           <InstagramSection />
         </>
       )}

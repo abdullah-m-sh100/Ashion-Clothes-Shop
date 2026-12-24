@@ -1,74 +1,109 @@
 .ContactSection {
-  padding-top: 30px;
-  padding-bottom: 100px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 48px var(--gutter) var(--section-space);
 }
-.ContactSection .container .row {
+.ContactSection .info {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-bottom: 48px;
 }
-.ContactSection .container .row h2 {
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  font-weight: 600;
+.ContactSection .info li {
+  display: flex;
+  gap: 14px;
+  overflow-wrap: anywhere;
 }
-.ContactSection .container .row .col-1 .contact-info {
-  margin-bottom: 30px;
+.ContactSection .icon {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: 1px;
+  color: var(--red-color);
+  font-size: 22px;
 }
-.ContactSection .container .row .col-1 .contact-info .box {
-  margin-bottom: 20px;
-}
-.ContactSection .container .row .col-1 .contact-info .box h3 {
+.ContactSection .info h2 {
+  margin-bottom: 4px;
   font-size: 16px;
   font-weight: 600;
-  color: var(--dark-color);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  line-height: 1.5;
 }
-.ContactSection .container .row .col-1 .contact-info .box svg {
-  font-size: 15px;
-  color: var(--red-color);
-}
-.ContactSection .container .row .col-1 .contact-info .box p {
-  font-size: 14px;
+.ContactSection .info p {
   color: var(--gray-color);
+  font-size: 15px;
 }
-.ContactSection .container .row .col-1 .send-massage form {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  gap: 20px;
+.ContactSection .columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
 }
-.ContactSection .container .row .col-1 .send-massage form input,
-.ContactSection .container .row .col-1 .send-massage form textarea {
-  width: 100%;
-  padding: 20px;
-  border-radius: 15px;
-  border: 1px solid #ddd;
-}
-.ContactSection .container .row .col-1 .send-massage form button {
-  color: var(--white-color);
-  background-color: var(--red-color);
-  padding: 15px 30px;
-  border-radius: 30px;
-  border: none;
-  font-size: 14px;
-  text-transform: uppercase;
-  font-weight: 600;
+.ContactSection .send-message h2 {
   margin-bottom: 20px;
-  cursor: pointer;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.ContactSection .container .row .col-2 > div {
-  height: 100;
+.ContactSection form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-
+.ContactSection form .wide {
+  grid-column: 1 / -1;
+}
+.ContactSection input,
+.ContactSection textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #cfcbc8;
+  border-radius: var(--radius-sm);
+  background-color: var(--white-color);
+  font-family: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.ContactSection input::placeholder,
+.ContactSection textarea::placeholder {
+  color: #6f6f6f;
+}
+.ContactSection input:focus,
+.ContactSection textarea:focus {
+  border-color: var(--dark-color);
+  outline: 4px solid var(--red-tint);
+  outline-offset: 0;
+}
+.ContactSection .pill-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.ContactSection .map-card {
+  display: flex;
+  min-height: 420px;
+  /* keeps Leaflet's high z-indexes under the sticky navbar */
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--surface-color);
+}
 @media (max-width: 992px) {
-  .ContactSection .container .row {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 400px;
+  .ContactSection .columns {
+    grid-template-columns: minmax(0, 1fr);
   }
-
 }
-
+@media (max-width: 768px) {
+  .ContactSection {
+    padding-top: 32px;
+  }
+  .ContactSection .info {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 36px;
+  }
+}
+@media (max-width: 576px) {
+  .ContactSection form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ContactSection .map-card {
+    min-height: 320px;
+  }
+}
