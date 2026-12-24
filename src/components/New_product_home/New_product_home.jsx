@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { data } from "../../mock/data";
-import Reveal from "../Reveal/Reveal";
 import SectionHead from "../SectionHead/SectionHead";
 
 const TABS = [
@@ -17,12 +16,11 @@ const TABS = [
 const NewProductHome = () => {
   let [cardView, setCardView] = useState("all");
 
-  const inTab = (key) =>
-    data.filter(
-      (item) =>
-        item.isNewProduct && (key === "all" || item.categories === key),
-    );
-  const products = inTab(cardView);
+  const products = data.filter(
+    (item) =>
+      item.isNewProduct &&
+      (cardView === "all" || item.categories === cardView),
+  );
   const activeIndex = TABS.findIndex((tab) => tab.key === cardView);
 
   return (
@@ -42,7 +40,6 @@ const NewProductHome = () => {
                 onClick={() => setCardView(key)}
               >
                 {label}
-                <span className="count">{inTab(key).length}</span>
               </button>
             </li>
           ))}
@@ -50,10 +47,8 @@ const NewProductHome = () => {
       </SectionHead>
 
       <div className="all-cards">
-        {products.map((product, index) => (
-          <Reveal key={product.id} delay={(index % 4) * 100}>
-            <ProductCard product={product} />
-          </Reveal>
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
 

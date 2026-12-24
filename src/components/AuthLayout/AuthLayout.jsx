@@ -1,20 +1,24 @@
 import "./AuthLayout.css";
-import Reveal from "../Reveal/Reveal";
+import Picture from "../Picture/Picture";
 
 // Photo on one side, form on the other; shared by the account pages
 const AuthLayout = ({ title, subtitle, image, caption, children }) => {
   return (
     <div className="AuthLayout">
       <div className="card">
-        <Reveal from="left" className="visual">
-          <img src={image} alt="" />
+        <div className="visual">
+          <Picture
+            image={image}
+            sizes="(max-width: 768px) 100vw, 480px"
+            priority
+          />
           <p>{caption}</p>
-        </Reveal>
-        <Reveal from="right" className="content">
+        </div>
+        <div className="content">
           <h1>{title}</h1>
           <p className="subtitle">{subtitle}</p>
           {children}
-        </Reveal>
+        </div>
       </div>
     </div>
   );

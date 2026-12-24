@@ -1,37 +1,31 @@
-/* Same width and side padding as the hero above */
 .NewProductHome {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 72px 24px;
+  padding: var(--section-space) var(--gutter);
 }
 .NewProductHome .filter {
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
-  width: min(520px, 100%);
-  padding: 5px;
+  width: min(440px, 100%);
+  padding: 4px;
   border-radius: 999px;
-  background-color: #f3f3f3;
+  background-color: var(--surface-color);
 }
 /* Sliding highlight */
 .NewProductHome .filter::before {
   content: "";
   position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
-  width: calc((100% - 10px) / var(--tabs));
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--tabs));
   border-radius: 999px;
   background-color: var(--dark-color);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
   translate: calc(var(--active) * 100%) 0;
 }
 .NewProductHome .filter button {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
   height: 40px;
   border: none;
@@ -39,8 +33,8 @@
   background-color: transparent;
   color: var(--gray-color);
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -48,19 +42,6 @@
   color: var(--dark-color);
 }
 .NewProductHome .filter button[aria-pressed="true"] {
-  color: var(--white-color);
-}
-.NewProductHome .filter .count {
-  min-width: 20px;
-  padding: 2px 5px;
-  border-radius: 999px;
-  background-color: var(--white-color);
-  color: var(--gray-color);
-  font-size: 10px;
-  font-weight: 700;
-}
-.NewProductHome .filter button[aria-pressed="true"] .count {
-  background-color: var(--red-color);
   color: var(--white-color);
 }
 .NewProductHome .all-cards {
@@ -71,23 +52,15 @@
 .NewProductHome .view-all {
   display: flex;
   width: fit-content;
-  margin: 48px auto 0;
-}
-.NewProductHome .filter button:focus-visible {
-  outline: 2px solid var(--red-color);
-  outline-offset: 2px;
+  margin: 44px auto 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .NewProductHome .filter::before {
-    transition: translate 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: translate 0.25s ease-out;
   }
-  .NewProductHome .filter button,
-  .NewProductHome .filter .count {
-    transition:
-      background-color 0.25s,
-      border-color 0.25s,
-      color 0.25s;
+  .NewProductHome .filter button {
+    transition: color 0.2s;
   }
 }
 
@@ -97,21 +70,8 @@
   }
 }
 @media (max-width: 768px) {
-  .NewProductHome {
-    padding: 48px 12px;
-  }
   .NewProductHome .all-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 12px;
-  }
-}
-@media (max-width: 576px) {
-  /* Four tabs share the narrow width, so the counts are hidden */
-  .NewProductHome .filter .count {
-    display: none;
-  }
-  .NewProductHome .filter button {
-    height: 36px;
-    font-size: 12px;
   }
 }

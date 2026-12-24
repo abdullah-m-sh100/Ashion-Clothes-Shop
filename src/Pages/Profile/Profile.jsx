@@ -1,5 +1,5 @@
 import "./profile.css";
-import { Helmet } from "react-helmet-async";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import Navbar from "../../components/Navbar/Navbar";
 import PageTracks from "../../components/Page_Tracks/Page_Tracks";
 import ProfileSection from "../../components/Profile-section/Profile-section";
@@ -7,7 +7,8 @@ import Footer from "../../components/Footer/Footer";
 import { NavLink } from "react-router-dom";
 
 const Profile = () => {
-  const user = true
+  usePageTitle("Ashion - Profile");
+  const user = true;
   if (!user) {
     return (
       <div className="user-not-found">
@@ -24,9 +25,6 @@ const Profile = () => {
   if (user) {
     return (
       <div>
-        <Helmet>
-          <title>Ashion - Profile</title>
-        </Helmet>
         <Navbar />
         <PageTracks namePage="My Profile" />
         <ProfileSection />

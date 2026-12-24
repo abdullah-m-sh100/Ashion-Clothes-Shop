@@ -1,24 +1,24 @@
-/* Same width and side padding as the sections above */
 .DiscountHome {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 0 var(--gutter) var(--section-space);
 }
 .DiscountHome .card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 440px;
-  border-radius: 24px;
+  min-height: 420px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--dark-color);
 }
-.DiscountHome .card > img {
+.DiscountHome .card img {
   width: 100%;
   height: 100%;
   /* the photo must not make the card taller than its content */
   min-height: 0;
   contain: size;
   object-fit: cover;
+  background-color: #e0a09b; /* the pink wall, until the photo loads */
 }
 .DiscountHome .content {
   display: flex;
@@ -29,90 +29,57 @@
   color: var(--white-color);
   text-align: center;
 }
-.DiscountHome .eyebrow {
-  color: #bbbbbb;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
 .DiscountHome h2 {
-  margin: 6px 0;
   font-family: var(--cookie-font);
-  font-size: clamp(44px, 5vw, 64px);
+  font-size: clamp(46px, 5vw, 64px);
   font-weight: 400;
-  line-height: 1.15;
 }
 .DiscountHome .sale {
-  font-size: 26px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: 22px;
+  font-weight: 600;
 }
 .DiscountHome .sale span {
   display: inline-block;
   margin-left: 6px;
-  padding: 2px 14px;
+  padding: 1px 12px;
   border-radius: 999px;
   background-color: var(--red-color);
 }
 .DiscountHome .timer {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 78px));
+  grid-template-columns: repeat(4, 72px);
   justify-content: center;
-  gap: 10px;
-  width: 100%;
   margin-top: 28px;
-}
-.DiscountHome .timer > div {
-  padding: 14px 4px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 14px;
-  background-color: rgb(255 255 255 / 0.07);
 }
 .DiscountHome .timer strong {
   display: block;
-  font-size: 28px;
+  font-size: 32px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 .DiscountHome .timer span {
-  color: #bbbbbb;
-  font-size: 11px;
-  text-transform: uppercase;
+  color: #bdbdbd;
+  font-size: 13px;
 }
 .DiscountHome .ended {
   margin-top: 28px;
-  color: #bbbbbb;
+  color: #bdbdbd;
 }
-/* white version of the shared button, for the dark panel */
 .DiscountHome .shop-link {
-  margin-top: 28px;
-  border-color: var(--white-color);
-  background-color: var(--white-color);
-  color: var(--dark-color);
-}
-.DiscountHome .shop-link:hover {
-  border-color: var(--red-color);
-  background-color: var(--red-color);
-  color: var(--white-color);
+  margin-top: 30px;
 }
 
 @media (max-width: 992px) {
-  .DiscountHome {
-    padding: 0 12px 48px;
-  }
   .DiscountHome .card {
     grid-template-columns: minmax(0, 1fr);
-    border-radius: 20px;
   }
-  .DiscountHome .card > img {
+  .DiscountHome .card img {
     height: auto;
     aspect-ratio: 3 / 2;
     contain: none;
   }
   .DiscountHome .content {
-    padding: 32px 14px;
-  }
-  .DiscountHome .timer strong {
-    font-size: 22px;
+    padding: 32px 14px 36px;
   }
 }

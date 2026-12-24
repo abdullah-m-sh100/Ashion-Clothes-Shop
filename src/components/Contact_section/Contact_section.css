@@ -1,71 +1,46 @@
 .ContactSection {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 48px 24px 80px;
-  overflow-x: clip;
+  padding: 48px var(--gutter) var(--section-space);
 }
 .ContactSection .info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 24px 32px;
+  margin-bottom: 48px;
 }
 .ContactSection .info li {
   display: flex;
-}
-.ContactSection .info-card {
-  flex: 1;
-  padding: 28px 20px;
-  border: 1px solid #eeeeee;
-  border-radius: 20px;
-  background-color: rgb(255 255 255 / 0.85);
-  text-align: center;
+  gap: 14px;
   overflow-wrap: anywhere;
 }
-.ContactSection .info-card .icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 14px;
-  border-radius: 50%;
-  background-color: #fbeaea;
+.ContactSection .icon {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: 1px;
   color: var(--red-color);
-  font-size: 24px;
+  font-size: 22px;
 }
-.ContactSection .info-card h2 {
-  margin-bottom: 8px;
-  font-size: 15px;
-  text-transform: uppercase;
+.ContactSection .info h2 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
 }
-.ContactSection .info-card p {
+.ContactSection .info p {
   color: var(--gray-color);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
 }
 .ContactSection .columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.ContactSection .send-message {
-  padding: 32px;
-  border: 1px solid #eeeeee;
-  border-radius: 24px;
-  background-color: rgb(255 255 255 / 0.9);
-}
-.ContactSection .eyebrow {
-  color: var(--red-color);
-  font-family: var(--cookie-font);
-  font-size: 26px;
-  line-height: 1.2;
+  gap: 40px;
 }
 .ContactSection .send-message h2 {
-  margin-bottom: 22px;
-  font-size: 24px;
-  font-weight: 800;
-  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .ContactSection form {
   display: grid;
@@ -79,18 +54,23 @@
 .ContactSection textarea {
   width: 100%;
   min-width: 0;
-  padding: 15px 18px;
-  border: 1px solid #e5e5e5;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid #cfcbc8;
+  border-radius: var(--radius-sm);
   background-color: var(--white-color);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   resize: vertical;
+}
+.ContactSection input::placeholder,
+.ContactSection textarea::placeholder {
+  color: #6f6f6f;
 }
 .ContactSection input:focus,
 .ContactSection textarea:focus {
   border-color: var(--dark-color);
-  outline: 3px solid #fbeaea;
+  outline: 4px solid var(--red-tint);
+  outline-offset: 0;
 }
 .ContactSection .pill-btn {
   grid-column: 1 / -1;
@@ -99,45 +79,31 @@
 .ContactSection .map-card {
   display: flex;
   min-height: 420px;
-  border-radius: 24px;
+  /* keeps Leaflet's high z-indexes under the sticky navbar */
+  isolation: isolate;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ContactSection .info-card {
-    transition:
-      translate 0.3s,
-      box-shadow 0.3s;
-  }
-  .ContactSection .info-card:hover {
-    translate: 0 -8px;
-    box-shadow: 0 18px 36px rgb(0 0 0 / 0.1);
-  }
-  .ContactSection .info-card:hover .icon {
-    animation: ring 0.6s ease-in-out;
-  }
-}
-@keyframes ring {
-  25% {
-    rotate: -16deg;
-  }
-  75% {
-    rotate: 16deg;
-  }
+  background-color: var(--surface-color);
 }
 @media (max-width: 992px) {
-  .ContactSection .columns,
+  .ContactSection .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .ContactSection {
+    padding-top: 32px;
+  }
   .ContactSection .info {
     grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 36px;
   }
 }
 @media (max-width: 576px) {
-  .ContactSection {
-    padding: 32px 12px 56px;
-  }
-  .ContactSection .send-message {
-    padding: 22px 16px;
-  }
   .ContactSection form {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ContactSection .map-card {
+    min-height: 320px;
   }
 }

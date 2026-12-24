@@ -1,6 +1,5 @@
 import "./Shop_products.css";
 import ProductCard from "../product_card/product_card";
-import Reveal from "../Reveal/Reveal";
 
 const ShopProducts = ({ currentProducts, onReset }) => {
   if (currentProducts.length === 0) {
@@ -16,10 +15,8 @@ const ShopProducts = ({ currentProducts, onReset }) => {
 
   return (
     <div className="ShopProducts">
-      {currentProducts.map((prod, index) => (
-        <Reveal key={prod.id} delay={(index % 3) * 100}>
-          <ProductCard product={prod} />
-        </Reveal>
+      {currentProducts.map((prod) => (
+        <ProductCard key={prod.id} product={prod} />
       ))}
     </div>
   );

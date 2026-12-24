@@ -3,7 +3,8 @@
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--photo-color);
 }
 .InstagramSectionCard img {
   display: block;
@@ -26,18 +27,8 @@
 .InstagramSectionCard:focus-visible .InstagramSectionCard-text {
   opacity: 1;
 }
-.InstagramSectionCard:focus-visible {
-  outline: 3px solid var(--red-color);
-  outline-offset: 2px;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .InstagramSectionCard img,
   .InstagramSectionCard .InstagramSectionCard-text {
-    transition:
-      transform 0.4s,
-      opacity 0.3s;
-  }
-  .InstagramSectionCard:hover img {
-    transform: scale(1.08);
+    transition: opacity 0.2s;
   }
 }

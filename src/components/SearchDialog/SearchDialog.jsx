@@ -9,6 +9,7 @@ import {
 import { IoCloseSharp } from "react-icons/io5";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 import { data } from "../../mock/data";
+import ProductImage from "../ProductImage/ProductImage";
 
 // Shown before the shopper types anything
 const POPULAR = data.filter((item) => item.isBestSeller || item.isHotTrend);
@@ -80,7 +81,7 @@ const SearchDialog = ({ ref }) => {
                 return (
                   <li key={item.id}>
                     <Link to={`/productDetails/${item.id}`} onClick={close}>
-                      <img src={item.image} alt="" loading="lazy" />
+                      <ProductImage product={item} sizes="66px" />
                       <span className="info">
                         <span className="name">{item.title}</span>
                         <span className="brand">{item.brand}</span>

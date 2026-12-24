@@ -1,16 +1,12 @@
 import Footer from "../../components/Footer/Footer";
 import ForgotPassForm from "../../components/ForgotPassForm/ForgotPassForm";
 import Navbar from "../../components/Navbar/Navbar";
-import AnimatedBackground from "../../components/AnimatedBackground/AnimatedBackground";
-import { Helmet } from "react-helmet-async";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const ForgotPassword = () => {
+  usePageTitle("Ashion - Forgot Password");
   return (
     <div className="ForgotPassword">
-      <Helmet>
-        <title>Ashion - Forgot Password</title>
-      </Helmet>
-      <AnimatedBackground />
       <Navbar />
       <ForgotPassForm />
       <Footer />

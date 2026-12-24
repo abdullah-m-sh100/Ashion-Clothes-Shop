@@ -1,6 +1,5 @@
 import "./Navbar.css";
-// @ts-ignore
-import logo from "../../assets/logo-ashion-chic.png";
+import Logo from "../Logo/Logo";
 
 import { LiaSearchSolid, LiaShoppingBagSolid } from "react-icons/lia";
 import { IoCloseSharp, IoHeartOutline } from "react-icons/io5";
@@ -80,7 +79,7 @@ const Navbar = () => {
       <header className="Navbar">
         <div className="navbar-inner">
           <Link className="logo" to="/">
-            <img src={logo} alt="Ashion Chic" width="105" height="54" />
+            <Logo sizes="105px" eager />
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
@@ -145,7 +144,7 @@ const Navbar = () => {
         >
           <div className="drawer-sheet">
             <div className="drawer-head">
-              <img src={logo} alt="Ashion Chic" width="105" height="54" />
+              <Logo sizes="120px" />
               <button
                 type="button"
                 className="icon-link"

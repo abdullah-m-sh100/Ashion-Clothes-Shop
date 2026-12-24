@@ -3,42 +3,32 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  min-height: 55vh;
-  padding: 48px 16px;
+  gap: 12px;
+  min-height: 52vh;
+  padding: 56px var(--gutter);
   text-align: center;
 }
 .EmptyText .icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 110px;
-  height: 110px;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
   border-radius: 50%;
-  background-color: #fbeaea;
+  background-color: var(--red-tint);
   color: var(--red-color);
-  font-size: 44px;
+  font-size: 32px;
 }
+.EmptyText h1,
 .EmptyText h2 {
   font-size: 24px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 .EmptyText p {
-  margin-bottom: 8px;
+  max-width: 420px;
+  margin-bottom: 12px;
   color: var(--gray-color);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .EmptyText > * {
-    animation: rise-in 0.6s ease-out backwards;
-  }
-  .EmptyText .icon {
-    animation: empty-bob 2.8s ease-in-out infinite alternate;
-  }
-}
-@keyframes empty-bob {
-  to {
-    translate: 0 -12px;
-    rotate: 6deg;
-  }
+  font-size: 15px;
 }

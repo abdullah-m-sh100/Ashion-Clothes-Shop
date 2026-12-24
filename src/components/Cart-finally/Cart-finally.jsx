@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { FiArrowRight, FiTag } from "react-icons/fi";
 import "./Cart-finally.css";
-import Reveal from "../Reveal/Reveal";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 
 const CartFinally = () => {
@@ -13,7 +12,7 @@ const CartFinally = () => {
   );
 
   return (
-    <Reveal as="aside" from="right" className="CartFinally">
+    <aside className="CartFinally">
       <div className="summary">
         <h2>Cart total</h2>
 
@@ -57,7 +56,7 @@ const CartFinally = () => {
           </p>
         )}
       </div>
-    </Reveal>
+    </aside>
   );
 };
 

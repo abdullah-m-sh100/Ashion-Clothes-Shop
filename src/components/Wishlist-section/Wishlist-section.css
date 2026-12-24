@@ -1,19 +1,18 @@
 .WishlistSection {
-  max-width: 1280px;
+  max-width: var(--page-width);
   min-height: 55vh;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: 36px var(--gutter) var(--section-space);
 }
 .WishlistSection .count {
   margin-bottom: 18px;
   color: var(--gray-color);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
 }
 .WishlistSection .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 20px;
+  gap: 36px 20px;
 }
 .WishlistSection .actions {
   display: flex;
@@ -29,7 +28,7 @@
 }
 @media (max-width: 768px) {
   .WishlistSection {
-    padding: 28px 12px 56px;
+    padding-top: 24px;
   }
   .WishlistSection .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));

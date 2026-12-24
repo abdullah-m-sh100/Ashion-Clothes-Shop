@@ -2,7 +2,6 @@ import "./Cart-section.css";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiTrash2 } from "react-icons/fi";
 import CartRowProduct from "../Cart-row-Product/Cart-row-Product";
-import Reveal from "../Reveal/Reveal";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 
 const CartSection = () => {
@@ -11,10 +10,10 @@ const CartSection = () => {
   return (
     <div className="CartSection">
       <ul>
-        {cartItems.map((item, index) => (
-          <Reveal as="li" from="left" key={item.id} delay={(index % 5) * 90}>
+        {cartItems.map((item) => (
+          <li key={item.id}>
             <CartRowProduct item={item} />
-          </Reveal>
+          </li>
         ))}
       </ul>
       <div className="actions">

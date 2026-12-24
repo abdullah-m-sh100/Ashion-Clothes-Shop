@@ -1,25 +1,26 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import "./Hero_home.css";
-import Reveal from "../Reveal/Reveal";
+import Picture from "../Picture/Picture";
+import { HERO_SIZES } from "./heroImage";
 
-import womenImg from "../../assets/categories/category-1.jpg";
-import menImg from "../../assets/categories/category-2.jpg";
-import kidsImg from "../../assets/categories/category-3.jpg";
-import cosmeticImg from "../../assets/categories/category-4.jpg";
-import accessoriesImg from "../../assets/categories/category-5.jpg";
+import womenImg from "../../assets/categories/category-1.jpg?hero";
+import menImg from "../../assets/categories/category-2.jpg?tile";
+import kidsImg from "../../assets/categories/category-3.jpg?tile";
+import cosmeticImg from "../../assets/categories/category-4.jpg?tile";
+import accessoriesImg from "../../assets/categories/category-5.jpg?tile";
 import { data } from "../../mock/data";
 
-// `color` matches each photo's own background
+// `color` matches each photo's own background, so the photo has no visible edge
 const CATEGORIES = [
-  { key: "men", title: "Men’s", image: menImg, color: "#bde3da" },
-  { key: "kids", title: "Kid’s", image: kidsImg, color: "#d5d5ef" },
-  { key: "cosmetic", title: "Cosmetics", image: cosmeticImg, color: "#fcdce2" },
+  { key: "men", title: "Men’s", image: menImg, color: "#bde3d8" },
+  { key: "kids", title: "Kid’s", image: kidsImg, color: "#d4d4ee" },
+  { key: "cosmetic", title: "Cosmetics", image: cosmeticImg, color: "#fcdce1" },
   {
     key: "accessories",
     title: "Accessories",
     image: accessoriesImg,
-    color: "#cce3f6",
+    color: "#cce3f5",
   },
 ];
 
@@ -30,7 +31,7 @@ const HeroHome = () => {
   return (
     <section className="HeroHome" aria-label="Featured collections">
       <div className="hero-banner">
-        <img src={womenImg} alt="" fetchPriority="high" />
+        <Picture image={womenImg} sizes={HERO_SIZES} priority />
         <div className="hero-copy">
           <p className="eyebrow">New collection</p>
           <h1>Women’s fashion</h1>
@@ -45,23 +46,20 @@ const HeroHome = () => {
       </div>
 
       <ul className="hero-categories">
-        {CATEGORIES.map(({ key, title, image, color }, i) => (
-          <Reveal as="li" from="zoom" key={key} delay={i * 110}>
+        {CATEGORIES.map(({ key, title, image, color }) => (
+          <li key={key}>
             <Link
               className="category-card"
               to={`/shop?category=${key}`}
               style={{ backgroundColor: color }}
             >
-              <img src={image} alt="" />
               <span className="category-label">
-                <span>
-                  <strong>{title}</strong>
-                  <small>{countItems(key)} items</small>
-                </span>
-                <FiArrowUpRight aria-hidden="true" />
+                <strong>{title}</strong>
+                <small>{countItems(key)} items</small>
               </span>
+              <Picture image={image} sizes="360px" eager />
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
     </section>

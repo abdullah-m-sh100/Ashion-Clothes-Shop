@@ -133,12 +133,12 @@
 // *** ======================================= *** //
 
 // Instagram Image
-import inst_1 from "./instagram/insta-1.jpg";
-import inst_2 from "./instagram/insta-2.jpg";
-import inst_3 from "./instagram/insta-3.jpg";
-import inst_4 from "./instagram/insta-4.jpg";
-import inst_5 from "./instagram/insta-5.jpg";
-import inst_6 from "./instagram/insta-6.jpg";
+import inst_1 from "./instagram/insta-1.jpg?tile";
+import inst_2 from "./instagram/insta-2.jpg?tile";
+import inst_3 from "./instagram/insta-3.jpg?tile";
+import inst_4 from "./instagram/insta-4.jpg?tile";
+import inst_5 from "./instagram/insta-5.jpg?tile";
+import inst_6 from "./instagram/insta-6.jpg?tile";
 
 export let inst_images = [
   { id: 1, image: inst_1 },

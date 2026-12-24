@@ -1,16 +1,22 @@
 import "./Wishlist-section.css";
 
-import { FiArrowLeft, FiTrash2 } from "react-icons/fi";
+import { FiArrowLeft, FiHeart, FiTrash2 } from "react-icons/fi";
 import { useWishlistContext } from "../../Contexts/wishlistContext/useWishlistContext";
 import EmptyText from "../EmptyText";
 import ProductCard from "../product_card/product_card";
-import Reveal from "../Reveal/Reveal";
 import { Link } from "react-router-dom";
 
 const WishlistSection = () => {
   let { wishlistItems, clearWishlist } = useWishlistContext();
 
-  if (wishlistItems.length === 0) return <EmptyText pageName="Wishlist" />;
+  if (wishlistItems.length === 0)
+    return (
+      <EmptyText
+        icon={<FiHeart />}
+        title="No saved items yet"
+        text="Tap the heart on any product to keep it here for later."
+      />
+    );
 
   return (
     <div className="WishlistSection">
@@ -20,23 +26,21 @@ const WishlistSection = () => {
       </p>
 
       <div className="cards">
-        {wishlistItems.map((item, index) => (
-          <Reveal key={item.id} from="zoom" delay={(index % 4) * 100}>
-            <ProductCard product={item} />
-          </Reveal>
+        {wishlistItems.map((item) => (
+          <ProductCard key={item.id} product={item} />
         ))}
       </div>
 
-      <Reveal className="actions">
+      <div className="actions">
         <Link className="pill-btn outline" to="/shop">
           <FiArrowLeft aria-hidden="true" />
           Continue shopping
         </Link>
-        <button type="button" className="pill-btn" onClick={clearWishlist}>
+        <button type="button" className="pill-btn outline" onClick={clearWishlist}>
           <FiTrash2 aria-hidden="true" />
           Clear wishlist
         </button>
-      </Reveal>
+      </div>
     </div>
   );
 };

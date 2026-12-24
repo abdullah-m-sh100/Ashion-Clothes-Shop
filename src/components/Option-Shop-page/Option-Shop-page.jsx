@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FiSliders } from "react-icons/fi";
-import Reveal from "../Reveal/Reveal";
 import { data } from "../../mock/data";
 import {
   CATEGORIES,
@@ -25,7 +24,7 @@ const OptionShopPage = ({ filters, onChange }) => {
   const active = (category !== "all" ? 1 : 0) + sizes.length + colors.length;
 
   return (
-    <Reveal as="aside" from="left" className="OptionShopPage">
+    <aside className="OptionShopPage">
       <button
         type="button"
         className="filters-toggle"
@@ -103,7 +102,7 @@ const OptionShopPage = ({ filters, onChange }) => {
           </button>
         )}
       </div>
-    </Reveal>
+    </aside>
   );
 };
 

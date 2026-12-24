@@ -1,76 +1,45 @@
-/* Same width and side padding as the rest of the home page */
 .Services {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 0 var(--gutter) var(--section-space);
 }
 .Services ul {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px 32px;
+  padding: 32px 0;
+  border-block: 1px solid var(--line-color);
 }
 .Services li {
   display: flex;
-}
-.Services .service-card {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 20px;
-  border: 1px solid #eeeeee;
-  border-radius: 20px;
-  background-color: rgb(255 255 255 / 0.85);
+  gap: 14px;
 }
 .Services .icon {
   display: flex;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background-color: #fbeaea;
+  padding-top: 1px;
   color: var(--red-color);
   font-size: 22px;
 }
 .Services h3 {
-  margin-bottom: 4px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .Services p {
   color: var(--gray-color);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .Services .service-card {
-    transition:
-      translate 0.25s,
-      box-shadow 0.25s;
-  }
-  .Services .service-card:hover {
-    translate: 0 -4px;
-    box-shadow: 0 12px 28px rgb(0 0 0 / 0.07);
-  }
+  font-size: 14px;
 }
 
 @media (max-width: 992px) {
-  .Services {
-    padding: 0 12px 48px;
-  }
   .Services ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
 }
 @media (max-width: 576px) {
   .Services ul {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .Services .service-card {
-    padding: 16px;
+    gap: 18px;
+    padding: 24px 0;
   }
 }

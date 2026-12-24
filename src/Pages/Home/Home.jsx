@@ -8,17 +8,13 @@ import Services from "../../components/Services/Services";
 import InstagramSection from "../../components/Instagram_section/Instagram_section";
 import Footer from "../../components/Footer/Footer";
 
-import AnimatedBackground from "../../components/AnimatedBackground/AnimatedBackground";
-import { Helmet } from "react-helmet-async";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import "./Home.css";
 
 const Home = () => {
+  usePageTitle("Ashion");
   return (
     <div className="Home">
-      <Helmet>
-        <title>Ashion</title>
-      </Helmet>
-      <AnimatedBackground />
       <Navbar />
       <HeroHome />
       <NewProductHome />

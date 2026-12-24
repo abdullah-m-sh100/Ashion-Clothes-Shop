@@ -3,30 +3,22 @@
 }
 .ProductCard .image {
   position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: #ebebeb;
 }
 .ProductCard .image a {
   display: block;
-}
-.ProductCard .image img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  /* contain: some catalog photos are square and must not be cropped */
-  object-fit: contain;
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 .ProductCard .sale-badge {
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   background-color: var(--red-color);
   color: var(--white-color);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
 }
 .ProductCard button {
   display: flex;
@@ -40,13 +32,12 @@
 .ProductCard .wishlist-btn {
   top: 10px;
   right: 10px;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background-color: var(--white-color);
   color: var(--dark-color);
   font-size: 16px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
 }
 .ProductCard .wishlist-btn:hover,
 .ProductCard.in-wishlist .wishlist-btn {
@@ -57,33 +48,27 @@
   right: 12px;
   bottom: 12px;
   gap: 8px;
-  height: 44px;
+  height: 46px;
   border-radius: 999px;
-  background-color: var(--dark-color);
-  color: var(--white-color);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background-color: var(--white-color);
+  color: var(--dark-color);
+  font-size: 14px;
+  font-weight: 600;
 }
 .ProductCard .cart-btn svg {
   font-size: 20px;
 }
 .ProductCard .cart-btn:hover,
 .ProductCard.in-cart .cart-btn {
-  background-color: var(--red-color);
-}
-.ProductCard button:focus-visible,
-.ProductCard a:focus-visible {
-  outline: 2px solid var(--red-color);
-  outline-offset: -2px;
+  background-color: var(--dark-color);
+  color: var(--white-color);
 }
 
 /* With a mouse, the cart button appears on hover or keyboard focus */
 @media (hover: hover) and (min-width: 577px) {
   .ProductCard:not(.in-cart) .cart-btn {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 6px;
   }
   .ProductCard:hover .cart-btn,
   .ProductCard:focus-within .cart-btn {
@@ -108,59 +93,71 @@
 .ProductCard .card-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px 4px 0;
+  gap: 4px;
+  padding-top: 12px;
+  border-radius: 4px;
   color: var(--dark-color);
 }
-.ProductCard .card-info .name {
+.ProductCard .name {
   display: -webkit-box;
   overflow: hidden;
   font-size: 15px;
   font-weight: 500;
-  line-height: 1.4;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.ProductCard .card-info .stars {
+.ProductCard .card-info:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ProductCard .facts {
   display: flex;
-  align-items: center;
-  gap: 2px;
-  color: #f5b301;
-  font-size: 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
 }
-.ProductCard .card-info .reviews {
-  margin-left: 6px;
-  color: var(--gray-color);
-}
-.ProductCard .card-info .price {
+.ProductCard .price {
   display: flex;
   align-items: baseline;
   gap: 8px;
   font-size: 16px;
   font-weight: 700;
 }
-.ProductCard .card-info .new-price.active {
+.ProductCard .price .sale {
   color: var(--red-color);
 }
-.ProductCard .card-info .old-price {
-  color: #999;
+.ProductCard .price del {
+  color: #767676;
+  font-size: 13px;
+  font-weight: 400;
+}
+.ProductCard .rating {
   font-size: 13px;
   font-weight: 500;
-  text-decoration: line-through;
+}
+.ProductCard .rating svg {
+  margin-right: 5px;
+  color: var(--gold-color);
+  vertical-align: -1px;
+}
+.ProductCard .rating span {
+  color: var(--gray-color);
+  font-weight: 400;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ProductCard .image img {
-    transition: transform 0.5s ease;
+  .ProductCard .ProductImage {
+    transition: scale 0.4s ease-out;
   }
-  .ProductCard .image:hover img {
-    transform: scale(1.05);
+  .ProductCard .image:hover .ProductImage {
+    scale: 1.03;
   }
   .ProductCard button {
     transition:
-      opacity 0.25s,
-      translate 0.25s,
-      background-color 0.25s,
-      color 0.25s;
+      opacity 0.2s,
+      translate 0.2s,
+      background-color 0.2s,
+      color 0.2s;
   }
 }

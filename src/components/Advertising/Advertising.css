@@ -1,68 +1,54 @@
-/* Same width and side padding as the sections above */
 .Advertising {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 /* The box keeps the photo's own ratio, so neither side gets cropped */
 .Advertising .banner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   aspect-ratio: 1920 / 500;
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #f4f4f4 url(../../assets/banner/banner-1.jpg) center / cover
-    no-repeat;
+  background-color: #f4f4f4; /* the photo's own backdrop */
+}
+.Advertising .banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .Advertising .Advertising-texts {
+  position: relative;
   text-align: center;
 }
 .Advertising .Advertising-texts p {
   color: var(--red-color);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
 }
 .Advertising .Advertising-texts h2 {
-  margin: 4px 0 16px;
+  margin: 2px 0 14px;
   font-family: var(--cookie-font);
-  font-size: clamp(42px, 4.6vw, 62px);
+  font-size: clamp(42px, 4.6vw, 60px);
   font-weight: 400;
-  line-height: 1.15;
 }
-/* Narrow screens: text on top, the two sides of the photo underneath */
+/* Narrow screens: text on top, the bag side of the photo underneath */
 @media (max-width: 992px) {
-  .Advertising {
-    padding: 0 12px;
-  }
   .Advertising .banner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    flex-direction: column;
     aspect-ratio: auto;
-    border-radius: 20px;
-    background-image: none;
+  }
+  .Advertising .banner img {
+    position: static;
+    order: 1;
+    height: 230px;
+    object-position: right bottom;
   }
   .Advertising .Advertising-texts {
-    grid-column: 1 / -1;
-    grid-row: 1;
     padding: 36px 16px 20px;
-  }
-  .Advertising .banner::before,
-  .Advertising .banner::after {
-    content: "";
-    grid-row: 2;
-    height: 190px;
-    background: url(../../assets/banner/banner-1.jpg) no-repeat;
-    background-size: auto 100%;
-  }
-  /* the model */
-  .Advertising .banner::before {
-    background-position: 8% bottom;
-  }
-  /* the bag */
-  .Advertising .banner::after {
-    background-position: right bottom;
   }
 }

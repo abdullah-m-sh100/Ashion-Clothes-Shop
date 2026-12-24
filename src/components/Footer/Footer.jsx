@@ -10,7 +10,7 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 
-import logo from "../../assets/logo-ashion-chic.png";
+import Logo from "../Logo/Logo";
 import pay_1 from "../../assets/payment/payment-1.png";
 import pay_2 from "../../assets/payment/payment-2.png";
 import pay_3 from "../../assets/payment/payment-3.png";
@@ -62,13 +62,7 @@ const Footer = () => {
         <div className="footer-grid">
           <div className="brand">
             <Link to="/">
-              <img
-                className="logo"
-                src={logo}
-                alt="Ashion Chic"
-                width="156"
-                height="80"
-              />
+              <Logo className="logo" sizes="140px" />
             </Link>
             <p>
               Fashion for women, men and kids, plus accessories and cosmetics.
@@ -115,7 +109,13 @@ const Footer = () => {
           <ul className="payment">
             {PAYMENTS.map(({ name, image }) => (
               <li key={name}>
-                <img src={image} alt={name} width="34" height="34" />
+                <img
+                  src={image}
+                  alt={name}
+                  width="34"
+                  height="34"
+                  loading="lazy"
+                />
               </li>
             ))}
           </ul>

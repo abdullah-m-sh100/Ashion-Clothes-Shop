@@ -1,29 +1,20 @@
 import "./Reveal.css";
 import { useEffect, useRef, useState } from "react";
 
-// Animates its content in the first time it scrolls into view.
-// `from` is the direction it arrives from: up, left, right or zoom.
-const Reveal = ({
-  as = "div",
-  from = "up",
-  delay = 0,
-  className = "",
-  children,
-}) => {
+// Fades its content in the first time it scrolls into view. Meant for whole
+// sections further down a page, not for single cards or anything at the top.
+const Reveal = ({ as = "div", className = "", children }) => {
   const Tag = as;
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -30px 0px" },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    });
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
@@ -31,8 +22,7 @@ const Reveal = ({
   return (
     <Tag
       ref={ref}
-      className={`Reveal from-${from} ${visible ? "is-visible" : ""} ${className}`}
-      style={{ "--delay": `${delay}ms` }}
+      className={`Reveal ${visible ? "is-visible" : ""} ${className}`}
     >
       {children}
     </Tag>

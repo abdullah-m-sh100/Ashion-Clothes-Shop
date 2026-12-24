@@ -3,19 +3,18 @@ import PageTracks from "../../components/Page_Tracks/Page_Tracks";
 import ProductDetailsSection from "../../components/ProductDetails_section/ProductDetails_section";
 import RelatedProducts from "../../components/RelatedProducts/RelatedProducts";
 import Footer from "../../components/Footer/Footer";
-import { Link, useParams } from "react-router-dom";
+import EmptyText from "../../components/EmptyText";
+import { useParams } from "react-router-dom";
 import { data } from "../../mock/data";
-import { Helmet } from "react-helmet-async";
+import { usePageTitle } from "../../hooks/usePageTitle";
 
 const ProductDetails = () => {
   let { id } = useParams();
   const product = data.find((item) => String(item.id) === id);
+  usePageTitle(`Ashion - ${product ? product.title : "Product not found"}`);
 
   return (
     <div className="ProductDetails">
-      <Helmet>
-        <title>{`Ashion - ${product ? product.title : "Product not found"}`}</title>
-      </Helmet>
       <Navbar />
       {product ? (
         <>
@@ -25,13 +24,12 @@ const ProductDetails = () => {
           <RelatedProducts key={`related-${id}`} product={product} />
         </>
       ) : (
-        <div className="product-missing">
-          <h1>Product not found</h1>
-          <p>This product does not exist or is no longer available.</p>
-          <Link className="pill-btn" to="/shop">
-            Back to the shop
-          </Link>
-        </div>
+        <EmptyText
+          as="h1"
+          title="Product not found"
+          text="This product does not exist or is no longer available."
+          linkLabel="Back to the shop"
+        />
       )}
       <Footer />
     </div>

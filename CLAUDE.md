@@ -23,9 +23,9 @@ ESLint has no React plugin here, so it does not report an undefined JSX componen
 
 ## Architecture
 
-**Composition.** `src/main.jsx` wraps `App` in `BrowserRouter` → `HelmetProvider` → `CartProvider` → `WishlistProvider`. All routes are declared in `src/App.jsx`, along with `ScrollToTop`, which scrolls up on each pathname change.
+**Composition.** `src/main.jsx` wraps `App` in `BrowserRouter` → `CartProvider` → `WishlistProvider`. All routes are declared in `src/App.jsx`, along with `ScrollToTop`, which scrolls up on each pathname change. Home, Shop and ProductDetails are in the first download; every other page is loaded with `lazy` and preloaded once the browser is idle, so add new pages to `loaders` there.
 
-There is no shared layout route. Each file in `src/Pages/` renders its own `Navbar`, `Footer` and `<Helmet><title>`, and stacks section components from `src/components/`.
+There is no shared layout route. Each file in `src/Pages/` renders its own `Navbar`, `Footer`, sets its title with `usePageTitle` (`src/hooks`), and stacks section components from `src/components/`.
 
 **Product data.** `src/mock/data.js` is the only product catalog. Components import `data` directly and filter it themselves:
 
@@ -38,18 +38,26 @@ There is no shared layout route. Each file in `src/Pages/` renders its own `Navb
 
 **Cart and wishlist.** Each lives in `src/Contexts/<name>/`, split into context object, provider and `use...Context` hook (separate files keep React Fast Refresh working). Components use the hooks.
 
-- State persists to `localStorage` under `cart_items` and `wishlist_items`. Entries are full copies of the product object, so edits to `data.js` do not reach items already stored.
+- State persists to `localStorage` under `cart_items` and `wishlist_items`. Entries are full copies of the product object, so edits to `data.js` do not reach items already stored. Photos are the exception: `ProductImage` looks them up in the catalog by `id`, because stored file addresses stop working after a deploy.
 - `addToCart` does not check for duplicates. Every caller checks `isInCart` first and toggles between `addToCart` and `removeFromCart`; keep that pattern.
 - The catalog's `quantity: 0` is replaced with `1` when an item is added.
 
 **Shop page state.** `Shop_section` owns the filters (category, sizes, colors) and page number. `Option-Shop-page` is a controlled panel. The filter options and matching logic are in `Shop_section/shopFilters.js`; colors are matched by keyword against `details.colors`. `/shop?category=<key>` preselects a category (the home hero links this way).
 
+**Images.** `vite-imagetools` makes AVIF and WebP copies in several widths at build time. Import a photo with one of the presets defined in `vite.config.js` (`?product`, `?tile`, `?photo`, `?hero`, `?banner`, `?logo`) and render it with `components/Picture`, passing `sizes` that match its real width on the page. Catalog photos are listed in `src/mock/productImages.js` and rendered with `components/ProductImage`, which also shows a blurred preview while loading. Use `priority` on at most one photo per page and `eager` only for photos visible on open; the rest load lazily.
+
+The build also preloads the home hero photo. Its file and `sizes` live in `Hero_home/heroImage.js` and are shared by the component and `vite.config.js`; the build fails if the two stop matching.
+
+**Caching.** `vercel.json` lets browsers keep `/assets/*` for a year. That is safe because Vite puts a content hash in those file names; files in `public/` have no hash and are not included.
+
 **Not wired up.** The account, contact, coupon and checkout forms have no backend: they call `preventDefault` and show a "not connected yet" notice. `axios` is a dependency but nothing imports it, and nothing imports MUI any more.
 
 ## Conventions
 
-- Styling is one plain CSS file per component, imported by that component. Global color and font variables and the shared `.pill-btn` and `.form-notice` classes are in `src/App.css`. Page sections are 1280px wide with 24px side padding (12px on small screens).
-- Section headings use `components/SectionHead`.
-- Wrap content in `components/Reveal` to animate it into view; `components/AnimatedBackground` is the moving page backdrop. Keep motion behind `prefers-reduced-motion: no-preference`.
+- Styling is one plain CSS file per component, imported by that component. Global variables (colors, radii, `--page-width`, `--gutter`, `--section-space`) and the shared `.eyebrow`, `.pill-btn` (`.outline`, `.light`) and `.form-notice` classes are in `src/App.css`; use them instead of fixed values.
+- The look is calm on purpose: black, red (`--red-color`) and the soft peach and pastels taken from the photos, sentence-case headings, no shadows, gradients or looping animations.
+- Fonts (Montserrat, and Cookie for script accents) are served from the site itself through `@fontsource`; do not add Google Fonts links.
+- Section headings use `components/SectionHead`; empty states use `components/EmptyText`.
+- `components/Reveal` fades a whole lower section into view. Do not use it for single cards or for anything visible when the page opens, which would delay it. Keep motion behind `prefers-reduced-motion: no-preference`.
 - Folder and file naming is mixed (`Shop_section`, `Cart-section`, `product_card`, `ShopPagination/index.jsx`). Match import paths to the on-disk casing exactly: Windows ignores case, Linux builds do not.
 - Icons come from `react-icons`.

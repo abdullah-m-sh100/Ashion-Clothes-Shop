@@ -1,30 +1,24 @@
 import "./BestProduct.css";
 import { Link } from "react-router-dom";
-import { FiAward, FiStar, FiTrendingUp } from "react-icons/fi";
 import BestProductCard from "../Best_product_card/Best_product_card";
 import { data } from "../../mock/data";
 import Reveal from "../Reveal/Reveal";
 import SectionHead from "../SectionHead/SectionHead";
 
 const COLUMNS = [
-  { title: "Hot Trend", flag: "isHotTrend", icon: <FiTrendingUp /> },
-  { title: "Best seller", flag: "isBestSeller", icon: <FiAward /> },
-  { title: "Feature", flag: "isFeature", icon: <FiStar /> },
+  { title: "Hot trend", flag: "isHotTrend" },
+  { title: "Best sellers", flag: "isBestSeller" },
+  { title: "Featured", flag: "isFeature" },
 ];
 
 const BestProduct = () => {
   return (
-    <section className="BestProduct">
+    <Reveal as="section" className="BestProduct">
       <SectionHead eyebrow="Top picks" title="Trending now" />
       <div className="columns">
-        {COLUMNS.map(({ title, flag, icon }, i) => (
-          <Reveal className="coll" key={flag} delay={i * 130}>
-            <h3>
-              <span className="icon" aria-hidden="true">
-                {icon}
-              </span>
-              {title}
-            </h3>
+        {COLUMNS.map(({ title, flag }) => (
+          <div key={flag}>
+            <h3>{title}</h3>
             <ul className="all-cards">
               {data
                 .filter((item) => item[flag])
@@ -36,10 +30,10 @@ const BestProduct = () => {
                   </li>
                 ))}
             </ul>
-          </Reveal>
+          </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 };
 

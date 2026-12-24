@@ -1,24 +1,23 @@
 .ShopSection {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 232px minmax(0, 1fr);
   align-items: start;
-  gap: 28px;
-  max-width: 1280px;
+  gap: 40px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 32px 24px 80px;
+  padding: 36px var(--gutter) var(--section-space);
   /* leave room for the sticky navbar when a page change scrolls here */
   scroll-margin-top: 72px;
 }
 .ShopSection .result-count {
   margin-bottom: 18px;
   color: var(--gray-color);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
 }
 @media (max-width: 992px) {
   .ShopSection {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding: 20px 12px 56px;
+    padding-top: 20px;
   }
 }
