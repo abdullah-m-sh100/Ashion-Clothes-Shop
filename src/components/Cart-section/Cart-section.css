@@ -1,11 +1,11 @@
 .CartSection {
   min-width: 0;
-  overflow-x: clip;
 }
 .CartSection ul {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  border-top: 1px solid var(--line-color);
+}
+.CartSection li {
+  border-bottom: 1px solid var(--line-color);
 }
 .CartSection .actions {
   display: flex;

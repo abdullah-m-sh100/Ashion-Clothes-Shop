@@ -9,6 +9,7 @@ import {
   FiPlus,
   FiShoppingBag,
 } from "react-icons/fi";
+import ProductImage from "../ProductImage/ProductImage";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 import { useWishlistContext } from "../../Contexts/wishlistContext/useWishlistContext";
 import { COLORS } from "../Shop_section/shopFilters";
@@ -78,7 +79,12 @@ const ProductDetailsSection = ({ product }) => {
   return (
     <div className="ProductDetailsSection">
       <div className="photo">
-        <img src={product.image} alt={product.title} />
+        <ProductImage
+          product={product}
+          alt={product.title}
+          sizes="(max-width: 900px) 100vw, 400px"
+          priority
+        />
       </div>
 
       <div className="info">
@@ -193,8 +199,8 @@ const ProductDetailsSection = ({ product }) => {
         )}
         {isInCart && (
           <p className="in-cart-note" role="status">
-            In your cart. <Link to="/cart">View cart</Link> — remove it to change
-            the size or color.
+            In your cart. <Link to="/cart">View cart</Link>. To change the size or
+            color, remove it first.
           </p>
         )}
 
@@ -215,7 +221,7 @@ const ProductDetailsSection = ({ product }) => {
         </div>
 
         <p className="shipping">
-          Free shipping over $99 · Money back guarantee · Secure payment
+          Free shipping on orders over $99, with a money back guarantee.
         </p>
       </div>
     </div>

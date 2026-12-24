@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiMinus, FiPlus, FiX } from "react-icons/fi";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
+import ProductImage from "../ProductImage/ProductImage";
 import "./Cart-row-Product.css";
 
 const CartRowProduct = ({ item }) => {
@@ -10,18 +11,18 @@ const CartRowProduct = ({ item }) => {
 
   return (
     <div className="CartRow">
-      <Link className="thumb" to={detailsPath}>
-        <img src={item.image} alt="" />
+      <Link className="thumb" to={detailsPath} tabIndex={-1} aria-hidden="true">
+        <ProductImage product={item} sizes="92px" eager />
       </Link>
 
       <div className="info">
         <Link to={detailsPath}>{item.title}</Link>
         <p>
-          {item.brand} · ${item.new_price}
+          {item.brand}, ${item.new_price}
         </p>
         {item.selectedSize && (
           <p>
-            Size: {item.selectedSize} · {item.selectedColor}
+            Size {item.selectedSize}, {item.selectedColor}
           </p>
         )}
       </div>

@@ -1,6 +1,7 @@
 import "./Discount_home.css";
 
-import discount from "../../assets/discount.jpg";
+import discount from "../../assets/discount.jpg?photo";
+import Picture from "../Picture/Picture";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
@@ -46,15 +47,14 @@ const DiscountHome = () => {
   return (
     <Reveal as="section" className="DiscountHome">
       <div className="card">
-        <img src={discount} alt="" loading="lazy" />
+        <Picture image={discount} sizes="(max-width: 992px) 100vw, 616px" />
         <div className="content">
-          <p className="eyebrow">Discount</p>
           <h2>{SALE_TITLE}</h2>
           <p className="sale">
             Sale <span>50%</span>
           </p>
           <Countdown />
-          <Link className="pill-btn shop-link" to="/shop">
+          <Link className="pill-btn light shop-link" to="/shop">
             Shop now
             <FiArrowRight aria-hidden="true" />
           </Link>

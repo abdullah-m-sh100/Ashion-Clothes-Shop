@@ -1,14 +1,16 @@
 import "./SectionHead.css";
-import Reveal from "../Reveal/Reveal";
 
-// The heading every section uses: script eyebrow, bold title, optional extra
+// The heading every section uses: script eyebrow and title on the left,
+// optional controls (tabs, a link) on the right
 const SectionHead = ({ eyebrow, title, children }) => {
   return (
-    <Reveal className="SectionHead">
-      <p>{eyebrow}</p>
-      <h2>{title}</h2>
+    <div className="SectionHead">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+      </div>
       {children}
-    </Reveal>
+    </div>
   );
 };
 

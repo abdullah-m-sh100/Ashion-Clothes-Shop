@@ -1,7 +1,7 @@
 .InstagramSection {
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 0 var(--gutter) var(--section-space);
 }
 .InstagramSection .all_card {
   display: grid;
@@ -9,14 +9,8 @@
   gap: 12px;
 }
 @media (max-width: 992px) {
-  .InstagramSection {
-    padding: 0 12px 48px;
-  }
   .InstagramSection .all_card {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
-}
-.InstagramSection .SectionHead h2 {
-  text-transform: none;
 }

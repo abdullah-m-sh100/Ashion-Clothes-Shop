@@ -1,7 +1,8 @@
 import "./product_card.css";
-import { FaHeart, FaRegHeart, FaRegStar, FaStar } from "react-icons/fa6";
+import { FaHeart, FaRegHeart, FaStar } from "react-icons/fa6";
 import { LiaCheckSolid, LiaShoppingBagSolid } from "react-icons/lia";
 import { Link } from "react-router-dom";
+import ProductImage from "../ProductImage/ProductImage";
 import { useCartContext } from "../../Contexts/cartContext/useCartContext";
 import { useWishlistContext } from "../../Contexts/wishlistContext/useWishlistContext";
 
@@ -33,7 +34,11 @@ const ProductCard = ({ product }) => {
     >
       <div className="image">
         <Link to={detailsPath}>
-          <img src={product.image} alt={product.title} loading="lazy" />
+          <ProductImage
+            product={product}
+            alt={product.title}
+            sizes="(max-width: 768px) 50vw, 300px"
+          />
         </Link>
         {discount > 0 && <span className="sale-badge">-{discount}%</span>}
         <button
@@ -59,17 +64,19 @@ const ProductCard = ({ product }) => {
       </div>
       <Link className="card-info" to={detailsPath}>
         <p className="name">{product.title}</p>
-        <div className="stars" aria-label={`${product.stars} out of 5 stars`} role="img">
-          {Array.from({ length: 5 }, (_, i) =>
-            i < product.stars ? <FaStar key={i} /> : <FaRegStar key={i} />,
-          )}
-          <span className="reviews">({product.reviews})</span>
-        </div>
-        <div className="price">
-          <p className={`new-price ${onSale ? "active" : ""}`}>
-            ${product.new_price}
+        <div className="facts">
+          <p className="price">
+            <span className={onSale ? "sale" : ""}>${product.new_price}</span>
+            {onSale && <del>${product.old_price}</del>}
           </p>
-          {onSale && <p className="old-price">${product.old_price}</p>}
+          <p
+            className="rating"
+            role="img"
+            aria-label={`${product.stars} out of 5 stars, ${product.reviews} reviews`}
+          >
+            <FaStar />
+            {product.stars} <span>({product.reviews})</span>
+          </p>
         </div>
       </Link>
     </div>

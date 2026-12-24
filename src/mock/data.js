@@ -1,38 +1,9 @@
-import product_1 from "../assets/shop-products/product-1.jpg";
-import product_2 from "../assets/shop-products/product-2.jpg";
-import product_3 from "../assets/shop-products/product-3.jpg";
-import product_4 from "../assets/shop-products/product-4.jpg";
-import product_5 from "../assets/shop-products/product-5.jpg";
-import product_6 from "../assets/shop-products/product-6.jpg";
-import product_7 from "../assets/shop-products/product-7.jpg";
-import product_8 from "../assets/shop-products/product-8.jpg";
-import product_9 from "../assets/shop-products/product-9.jpg";
-import product_10 from "../assets/shop-products/product-10.jpg";
-import product_11 from "../assets/shop-products/product-11.jpg";
-import product_12 from "../assets/shop-products/product-12.jpg";
-import product_13 from "../assets/shop-products/product-13.jpg";
-import product_14 from "../assets/shop-products/product-14.jpg";
-import product_15 from "../assets/shop-products/product-15.jpg";
-import product_16 from "../assets/shop-products/product-16.jpg";
-import product_17 from "../assets/shop-products/product-17.jpg";
-import product_18 from "../assets/shop-products/product-18.jpg";
-import product_19 from "../assets/shop-products/product-19.jpg";
-import product_20 from "../assets/shop-products/product-20.jpg";
-import product_21 from "../assets/shop-products/product-21.jpg";
-import product_22 from "../assets/shop-products/product-22.jpg";
-import product_23 from "../assets/shop-products/product-23.jpg";
-import product_24 from "../assets/shop-products/product-24.jpg";
-import product_25 from "../assets/shop-products/product-25.jpg";
-import product_26 from "../assets/shop-products/product-26.jpg";
-import product_27 from "../assets/shop-products/product-27.jpg";
-import product_28 from "../assets/shop-products/product-28.jpg";
-import product_29 from "../assets/shop-products/product-29.jpg";
-import product_30 from "../assets/shop-products/product-30.jpg";
+import { productImage } from "./productImages";
 
 export let data = [
   {
     id: 1,
-    image: product_1,
+    image: productImage(1),
     title: "Buttons tweed blazer",
     new_price: 59.0,
     quantity: 0,
@@ -57,7 +28,7 @@ export let data = [
   },
   {
     id: 2,
-    image: product_2,
+    image: productImage(2),
     title: "Flowy striped skirt",
     new_price: 49.0,
     quantity: 0,
@@ -82,7 +53,7 @@ export let data = [
   },
   {
     id: 3,
-    image: product_3,
+    image: productImage(3),
     title: "Flowy striped skirt",
     new_price: 59.0,
     quantity: 0,
@@ -107,7 +78,7 @@ export let data = [
   },
   {
     id: 4,
-    image: product_4,
+    image: productImage(4),
     title: "Slim striped pocket shirt",
     new_price: 59.0,
     quantity: 0,
@@ -132,7 +103,7 @@ export let data = [
   },
   {
     id: 5,
-    image: product_5,
+    image: productImage(5),
     title: "Fit micro corduroy shirt",
     new_price: 59.0,
     quantity: 0,
@@ -157,7 +128,7 @@ export let data = [
   },
   {
     id: 6,
-    image: product_6,
+    image: productImage(6),
     title: "Tropical Kimono",
     new_price: 49.0,
     quantity: 0,
@@ -182,7 +153,7 @@ export let data = [
   },
   {
     id: 7,
-    image: product_7,
+    image: productImage(7),
     title: "Contrasting sunglasses",
     new_price: 59.0,
     quantity: 0,
@@ -207,7 +178,7 @@ export let data = [
   },
   {
     id: 8,
-    image: product_8,
+    image: productImage(8),
     title: "Water resistant backpack",
     new_price: 49.0,
     quantity: 0,
@@ -232,7 +203,7 @@ export let data = [
   },
   {
     id: 9,
-    image: product_9,
+    image: productImage(9),
     title: "Classic Cotton Tee",
     new_price: 25.0,
     quantity: 0,
@@ -257,7 +228,7 @@ export let data = [
   },
   {
     id: 10,
-    image: product_10,
+    image: productImage(10),
     title: "Leather Handbag",
     new_price: 120.0,
     quantity: 0,
@@ -282,7 +253,7 @@ export let data = [
   },
   {
     id: 11,
-    image: product_11,
+    image: productImage(11),
     title: "Summer Floral Dress",
     new_price: 45.0,
     quantity: 0,
@@ -307,7 +278,7 @@ export let data = [
   },
   {
     id: 12,
-    image: product_12,
+    image: productImage(12),
     title: "Denim Jacket",
     new_price: 75.0,
     quantity: 0,
@@ -332,7 +303,7 @@ export let data = [
   },
   {
     id: 13,
-    image: product_13,
+    image: productImage(13),
     title: "Cotton T-Shirt",
     new_price: 55.0,
     quantity: 0,
@@ -357,7 +328,7 @@ export let data = [
   },
   {
     id: 14,
-    image: product_14,
+    image: productImage(14),
     title: "Zip-pockets pebbled tote briefca",
     new_price: 90.0,
     quantity: 0,
@@ -382,7 +353,7 @@ export let data = [
   },
   {
     id: 15,
-    image: product_15,
+    image: productImage(15),
     title: "Round leather bag",
     new_price: 20.0,
     quantity: 0,
@@ -407,7 +378,7 @@ export let data = [
   },
   {
     id: 16,
-    image: product_16,
+    image: productImage(16),
     title: "Bow wrap skirt",
     new_price: 40.0,
     quantity: 0,
@@ -432,7 +403,7 @@ export let data = [
   },
   {
     id: 17,
-    image: product_17,
+    image: productImage(17),
     title: "Metallic earrings",
     new_price: 30.0,
     quantity: 0,
@@ -457,7 +428,7 @@ export let data = [
   },
   {
     id: 18,
-    image: product_18,
+    image: productImage(18),
     title: "Flap cross-body bag",
     new_price: 250.0,
     quantity: 0,
@@ -482,7 +453,7 @@ export let data = [
   },
   {
     id: 19,
-    image: product_19,
+    image: productImage(19),
     title: "Chain bucket bag",
     new_price: 15.0,
     quantity: 0,
@@ -507,7 +478,7 @@ export let data = [
   },
   {
     id: 20,
-    image: product_20,
+    image: productImage(20),
     title: "Pendant earrings",
     new_price: 50.0,
     quantity: 0,
@@ -532,7 +503,7 @@ export let data = [
   },
   {
     id: 21,
-    image: product_21,
+    image: productImage(21),
     title: "Cotton T-Shirt",
     new_price: 65.0,
     quantity: 0,
@@ -557,7 +528,7 @@ export let data = [
   },
   {
     id: 22,
-    image: product_22,
+    image: productImage(22),
     title: "Leather Belt",
     new_price: 35.0,
     quantity: 0,
@@ -582,7 +553,7 @@ export let data = [
   },
   {
     id: 23,
-    image: product_23,
+    image: productImage(23),
     title: "Knit Sweater",
     new_price: 55.0,
     quantity: 0,
@@ -607,7 +578,7 @@ export let data = [
   },
   {
     id: 24,
-    image: product_24,
+    image: productImage(24),
     title: "Sporty Shorts",
     new_price: 20.0,
     quantity: 0,
@@ -632,7 +603,7 @@ export let data = [
   },
   {
     id: 25,
-    image: product_25,
+    image: productImage(25),
     title: "Canvas Shoes",
     new_price: 45.0,
     quantity: 0,
@@ -657,7 +628,7 @@ export let data = [
   },
   {
     id: 26,
-    image: product_26,
+    image: productImage(26),
     title: "Formal Office Shirt",
     new_price: 40.0,
     quantity: 0,
@@ -682,7 +653,7 @@ export let data = [
   },
   {
     id: 27,
-    image: product_27,
+    image: productImage(27),
     title: "Hooded Sweatshirt",
     new_price: 60.0,
     quantity: 0,
@@ -707,7 +678,7 @@ export let data = [
   },
   {
     id: 28,
-    image: product_28,
+    image: productImage(28),
     title: "Toddler Sneakers",
     new_price: 35.0,
     quantity: 0,
@@ -732,7 +703,7 @@ export let data = [
   },
   {
     id: 29,
-    image: product_29,
+    image: productImage(29),
     title: "Summer Straw Hat",
     new_price: 25.0,
     quantity: 0,
@@ -757,7 +728,7 @@ export let data = [
   },
   {
     id: 30,
-    image: product_30,
+    image: productImage(30),
     title: "Cargo Pants",
     new_price: 55.0,
     quantity: 0,

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FiArrowRight, FiLock, FiMail, FiUser } from "react-icons/fi";
 import AuthLayout from "../AuthLayout/AuthLayout";
 import AuthField from "../AuthLayout/AuthField";
-import image from "../../assets/blog/blog-6.jpg";
+import image from "../../assets/blog/blog-6.jpg?photo";
 
 const RegisterForm = () => {
   let [formData, setFormData] = useState({

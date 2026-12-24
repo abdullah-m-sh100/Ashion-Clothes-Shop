@@ -9,13 +9,13 @@ const PageTracks = ({ namePage, compact = false }) => {
   return (
     <div className={`PageTracks ${compact ? "compact" : ""}`}>
       <div className="banner">
-        {!compact && <h1>{namePage}</h1>}
         <nav aria-label="Breadcrumb">
           <FaHome aria-hidden="true" />
           <Link to="/">Home</Link>
           <IoIosArrowForward aria-hidden="true" />
           <span aria-current="page">{namePage}</span>
         </nav>
+        {!compact && <h1>{namePage}</h1>}
       </div>
     </div>
   );

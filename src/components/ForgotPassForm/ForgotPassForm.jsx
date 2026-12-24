@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FiMail, FiSend } from "react-icons/fi";
 import AuthLayout from "../AuthLayout/AuthLayout";
 import AuthField from "../AuthLayout/AuthField";
-import image from "../../assets/blog/blog-5.jpg";
+import image from "../../assets/blog/blog-1.jpg?photo";
 
 const ForgotPassForm = () => {
   let [notice, setNotice] = useState("");

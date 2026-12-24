@@ -16,18 +16,18 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 40px;
-  border: 1px solid #e5e5e5;
+  height: 44px;
+  border: 1px solid var(--line-color);
   border-radius: 999px;
   background-color: var(--white-color);
   color: var(--dark-color);
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 .page-number {
-  width: 40px;
+  width: 44px;
 }
 .pagination-arrow {
   padding: 0 16px;
@@ -42,8 +42,18 @@
   border-color: var(--dark-color);
 }
 .pagination-arrow:disabled {
-  color: #bcbcbc;
+  color: #a3a3a3;
   cursor: not-allowed;
+}
+/* arrows only, so everything stays on one line */
+@media (max-width: 576px) {
+  .pagination-arrow {
+    width: 44px;
+    padding: 0;
+  }
+  .pagination-arrow span {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .page-number,

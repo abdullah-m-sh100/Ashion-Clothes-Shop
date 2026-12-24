@@ -12,9 +12,10 @@ export default function ShopPagination({
         onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
         disabled={currentPage === 1}
         className="pagination-arrow"
+        aria-label="Previous page"
       >
         <FaAngleLeft />
-        Previous
+        <span>Previous</span>
       </button>
 
       <div className="pagination-numbers">
@@ -25,6 +26,8 @@ export default function ShopPagination({
               key={pageNum}
               onClick={() => setCurrentPage(pageNum)}
               className={`page-number ${currentPage === pageNum ? "active" : ""}`}
+              aria-label={`Page ${pageNum}`}
+              aria-current={currentPage === pageNum ? "page" : undefined}
             >
               {pageNum}
             </button>
@@ -36,8 +39,10 @@ export default function ShopPagination({
         onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
         disabled={currentPage === totalPages}
         className="pagination-arrow"
+        aria-label="Next page"
       >
-        Next <FaAngleRight />
+        <span>Next</span>
+        <FaAngleRight />
       </button>
     </div>
   );

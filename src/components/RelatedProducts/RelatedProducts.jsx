@@ -1,6 +1,5 @@
 import "./RelatedProducts.css";
 import ProductCard from "../product_card/product_card";
-import Reveal from "../Reveal/Reveal";
 import SectionHead from "../SectionHead/SectionHead";
 import { data } from "../../mock/data";
 
@@ -18,10 +17,8 @@ const RelatedProducts = ({ product }) => {
     <section className="RelatedProducts">
       <SectionHead eyebrow="You may also like" title="Related products" />
       <div className="cards">
-        {related.map((item, i) => (
-          <Reveal key={item.id} delay={i * 100}>
-            <ProductCard product={item} />
-          </Reveal>
+        {related.map((item) => (
+          <ProductCard key={item.id} product={item} />
         ))}
       </div>
     </section>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FiArrowRight, FiLock, FiMail } from "react-icons/fi";
 import AuthLayout from "../AuthLayout/AuthLayout";
 import AuthField from "../AuthLayout/AuthField";
-import image from "../../assets/blog/blog-1.jpg";
+import image from "../../assets/blog/blog-1.jpg?photo";
 
 const LoginForm = () => {
   let [formData, setFormData] = useState({ email: "", password: "" });
